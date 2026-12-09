@@ -2,45 +2,310 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08090a">
-  <title>The House That Remembers — Horror Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Explore a house made of memory in this interactive horror story.">
+  <title>The House That Remembers — Interactive Horror Story</title>
+  <link rel="stylesheet" href="styles.css">
   <style>
-    :root{--ink:#15120f;--paper:#d8d1bf;--red:#9d2d29;--dim:#777164;--line:#aaa38f}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#08090a;color:var(--paper);font-family:Georgia,"Times New Roman",serif}body::before{position:fixed;inset:0;pointer-events:none;content:"";opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}.shell{width:min(1180px,calc(100% - 32px));margin:auto}.top{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #30312e}.back,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em}.back{color:#a9a79d;text-decoration:none}.tag{color:#9d9380}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;padding:28px 0 44px}.sidebar{border-right:1px solid #30312e;padding-right:28px}.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.16em;color:#918978}.room-list{display:grid;gap:8px;margin:18px 0 30px}.room{border:1px solid #30312e;background:transparent;color:#aaa79c;padding:13px 14px;text-align:left;font-family:ui-monospace,monospace;font-size:.72rem;cursor:pointer}.room.active{border-color:#aaa38f;color:var(--paper);background:#181918}.room:disabled{opacity:.28;cursor:not-allowed}.memory-meter{border-top:1px solid #30312e;padding-top:18px}.meter{height:5px;margin:12px 0 8px;background:#262724}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .6s}.meter-copy{color:#777969;font-size:.78rem}.title{margin:0;font-size:clamp(2.4rem,7vw,5.8rem;line-height:.86;letter-spacing:-.055em}.title em{display:block;color:#777164;font-weight:400}.scene{position:relative;margin-top:24px;min-height:420px;border:1px solid #30312e;overflow:hidden;background:linear-gradient(150deg,#242420,#101112 68%)}.scene::before{position:absolute;inset:10% 18%;border:1px solid #5b584b;background:linear-gradient(90deg,#090a0a 0 18%,#25231e 18 72%,#080909 72%);box-shadow:0 20px 80px #000;content:"";transition:.8s}.scene[data-room="hall"]::before{transform:perspective(900px) rotateY(9deg) scaleX(.86)}.scene[data-room="photographs"]::before{inset:14% 12%;background:radial-gradient(circle at 36% 48%,#777160 0 3%,transparent 4%),linear-gradient(90deg,#171715,#34312a 60%,#101111)}.scene[data-room="nursery"]::before{inset:8% 22%;background:radial-gradient(circle at 70% 82%,#80745d 0 2%,transparent 3%),linear-gradient(155deg,#2b2922,#111214)}.scene[data-room="basement"]::before{inset:5% 9%;background:linear-gradient(170deg,#151615 55%,#090909)}.door{position:absolute;right:23%;bottom:12%;width:74px;height:58%;border:1px solid #77715f;border-radius:46px 46px 0 0;background:linear-gradient(90deg,#151514,#2b2923 55%,#171715);box-shadow:0 0 50px #000}.door i{position:absolute;right:12px;top:48%;width:6px;height:6px;border-radius:50%;background:#a38e63}.glow{position:absolute;left:13%;bottom:0;width:260px;height:90px;background:radial-gradient(ellipse,#b0a17d22,transparent 70%);filter:blur(10px)}.scene-text{position:absolute;left:26px;right:26px;bottom:22px;min-height:110px;border:1px solid #77715f66;background:#0c0d0dcf;padding:18px 20px}.scene-text h2{margin:0 0 7px;font-size:1.45rem}.scene-text p{margin:0;max-width:680px;color:#aaa79a;line-height:1.55;font-size:.92rem}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.choice{min-height:58px;border:1px solid #77715f;color:var(--paper);background:#151615;padding:12px 15px;text-align:left;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem}.choice:hover{border-color:#bbb29a;background:#1d1e1b}.choice b{display:block;margin-bottom:5px;font-family:Georgia,serif;font-size:.9rem}.journal{margin-top:18px;border-top:1px solid #30312e;padding-top:16px}.journal p{min-height:44px;margin:8px 0 0;color:#8e8a7d;font-size:.86rem;font-style:italic}.ending{display:none;position:fixed;z-index:5;inset:0;place-items:center;padding:20px;background:#08090aef}.ending.show{display:grid}.ending-card{max-width:620px;text-align:center}.ending-card h2{margin:12px 0;font-size:clamp(2.5rem,8vw,5rem)}.ending-card p{color:#aaa79a;line-height:1.7}.ending-card button{border:1px solid #aaa38f;background:transparent;color:var(--paper);padding:14px 20px;cursor:pointer}.scene.shift::before{animation:shift .7s}@keyframes shift{40%{filter:invert(.12);transform:translateX(18px) scaleX(.94)}}@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #30312e;padding:0 0 20px}.room-list{grid-template-columns:1fr 1fr}.scene{min-height:460px}.choices{grid-template-columns:1fr}.title{font-size:3.4rem}} </style>
+    .house-scene { position: relative; isolation: isolate; overflow: hidden; background: #171512; }
+    .house-scene::before, .house-scene::after { position:absolute; inset:0; content:""; pointer-events:none; }
+    .house-scene::before { z-index:-1; background: radial-gradient(ellipse at 50% 70%,rgba(157,45,41,.16),transparent 42%), linear-gradient(180deg,#201d18,#0b0c0d 85%); }
+    .house-scene::after { z-index:2; background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 28%,transparent 72%,rgba(0,0,0,.56)),linear-gradient(0deg,rgba(0,0,0,.56),transparent 42%); }
+    .house-scene[data-room="photographs"]::before { background:radial-gradient(ellipse at 50% 50%,rgba(159,119,74,.24),transparent 46%),linear-gradient(140deg,#28221a,#0b0c0d 78%); }
+    .house-scene[data-room="nursery"]::before { background:radial-gradient(ellipse at 50% 65%,rgba(137,74,63,.24),transparent 43%),linear-gradient(160deg,#201a19,#090a0b 78%); }
+    .house-scene[data-room="basement"]::before { background:radial-gradient(ellipse at 50% 80%,rgba(87,104,96,.18),transparent 45%),linear-gradient(155deg,#1c211f,#090a0b 75%); }
+    .house-scene .house-door { position:absolute; z-index:0; top:12%; left:50%; width:clamp(110px,22%,190px); height:82%; transform:translateX(-50%); border:1px solid rgba(216,209,191,.25); border-bottom:0; background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(99,76,53,.28) 48%,rgba(0,0,0,.64)); box-shadow:0 0 70px #000; }
+    .house-scene .house-door::before { position:absolute; content:""; inset:8px; border:1px solid rgba(216,209,191,.09); }
+    .house-scene .house-door i { position:absolute; top:54%; right:14%; width:7px; height:7px; border-radius:50%; background:#9d2d29; box-shadow:0 0 18px #9d2d29; }
+    .house-scene .house-glow { position:absolute; z-index:1; top:15%; left:50%; width:clamp(60px,12%,105px); height:12px; transform:translateX(-50%); border-radius:50%; background:rgba(207,163,104,.48); filter:blur(15px); }
+    .house-scene[data-room="photographs"] .house-door { width:clamp(150px,34%,280px); height:55%; top:20%; border:0; background:transparent; box-shadow:none; }
+    .house-scene[data-room="photographs"] .house-door::before { inset:0; border:1px solid rgba(216,209,191,.2); background:linear-gradient(90deg,transparent 49%,rgba(216,209,191,.15) 50%,transparent 51%),linear-gradient(0deg,transparent 49%,rgba(216,209,191,.12) 50%,transparent 51%); box-shadow:0 0 20px rgba(0,0,0,.7); }
+    .house-scene[data-room="nursery"] .house-door { top:30%; height:58%; width:clamp(125px,25%,210px); }
+    .house-scene[data-room="basement"] .house-door { top:18%; width:clamp(170px,34%,280px); height:72%; border-color:rgba(164,177,163,.18); background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 19px,rgba(154,165,148,.06) 20px 21px),linear-gradient(90deg,#111512,#2a302b 50%,#111512); }
+    .house-scene .scene-text { position:relative; z-index:3; }
+    .house-scene .scene-text h2 { text-shadow:0 2px 20px #000; }
+    .house-scene .scene-text p { max-width:540px; text-shadow:0 1px 12px #000; }
+    .house-sidebar-card { padding:18px; }
+    .room-list { display:grid; gap:7px; margin-top:12px; }
+    .room-button { width:100%; padding:11px 12px; text-align:left; border:1px solid var(--line); background:rgba(255,255,255,.015); color:var(--muted); font:inherit; font-size:.78rem; cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease; }
+    .room-button:hover:not(:disabled), .room-button.active { border-color:rgba(177,154,112,.58); background:rgba(177,154,112,.09); color:var(--text); }
+    .room-button:disabled { opacity:.42; cursor:not-allowed; }
+    .room-button .room-state { float:right; color:var(--gold); font-family:var(--mono); font-size:.62rem; }
+    .house-meter { height:4px; margin:11px 0 9px; overflow:hidden; background:rgba(255,255,255,.08); }
+    .house-meter span { display:block; width:0; height:100%; background:var(--gold); transition:width .25s ease; }
+    .house-note, .house-journal, .memory-list { color:var(--muted); font-size:.82rem; line-height:1.65; }
+    .house-journal { margin:10px 0 0; color:var(--text); font-family:var(--serif,Georgia,serif); font-style:italic; }
+    .memory-list { display:grid; gap:8px; padding:0; margin:12px 0 0; list-style:none; }
+    .memory-list li { display:flex; gap:9px; align-items:flex-start; }
+    .memory-list i { color:var(--dim); font-style:normal; }
+    .memory-list li.found i { color:var(--gold); }
+    .house-choice { text-align:left; }
+    .house-choice strong, .house-choice span { display:block; }
+    .house-choice span { margin-top:4px; }
+    .choice-caption { margin:0 0 10px; color:var(--muted); font:10px var(--mono); letter-spacing:.12em; }
+    .house-record { max-height:190px; overflow:auto; }
+    .house-record .log-entry { display:flex; gap:12px; }
+    .house-ending { position:fixed; z-index:20; inset:0; display:none; place-items:center; padding:20px; background:rgba(4,5,5,.88); backdrop-filter:blur(8px); }
+    .house-ending.show { display:grid; }
+    .house-ending-card { width:min(520px,100%); padding:clamp(26px,6vw,48px); border:1px solid rgba(177,154,112,.4); background:#101213; box-shadow:0 24px 100px #000; }
+    .house-ending-card h2 { margin:12px 0; font-size:clamp(2rem,7vw,3.2rem); }
+    .house-ending-card p:not(.eyebrow) { color:var(--muted); line-height:1.75; }
+    .house-ending-card .play-link { margin-top:14px; cursor:pointer; }
+    .house-ending-card .eyebrow { color:var(--gold); }
+    .house-top-link { color:var(--muted); }
+    .house-top-link:hover { color:var(--text); }
+    @media(max-width:700px) { .house-sidebar-card { padding:15px; } .room-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .room-button { font-size:.7rem; } }
+    @media(prefers-reduced-motion:reduce) { .room-button,.house-meter span { transition:none; } }
+  </style>
 </head>
 <body>
-<div class="shell">
-  <header class="top"><a class="back" href="index.html">← Back to collection</a><span class="tag">Memory 01 / 03</span></header>
-  <main class="layout">
-    <aside class="sidebar">
-      <p class="label">Rooms of inheritance</p>
-      <div class="room-list">
-        <button class="room active" data-room="hall">01 · The Hall</button>
-        <button class="room" data-room="photographs" disabled>02 · Photograph Room</button>
-        <button class="room" data-room="nursery" disabled>03 · Nursery</button>
-        <button class="room" data-room="basement" disabled>04 · Below the House</button>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark house-top-link" href="index.html" aria-label="Back to the game collection">← THE COLLECTION</a>
+      <div class="top-meta"><span id="chapter-label">MEMORY 01 / 04</span><span class="meta-divider"></span><span id="save-status">AUTOSAVED</span></div>
+      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+    </header>
+
+    <section class="game-layout" aria-label="The House That Remembers interactive story">
+      <div class="main-column">
+        <section class="title-row">
+          <div><p class="eyebrow">An interactive story of inherited memories</p><h1>The House <em>That Remembers</em></h1></div>
+          <div class="apartment-stamp"><span>ROOM</span><strong id="room-number">01</strong></div>
+        </section>
+
+        <section class="scene-card" id="scene-card">
+          <div class="scene-art house-scene" id="scene" data-room="hall" aria-hidden="true">
+            <div class="house-door"><i></i></div><div class="house-glow"></div>
+          </div>
+          <div class="scene-heading">
+            <div><p class="eyebrow" id="location-type">ROOMS OF INHERITANCE</p><h2 id="room-title">The Hallway</h2></div>
+            <span class="time-label" id="memory-label">MEMORY 01</span>
+          </div>
+          <p class="scene-description" id="room-copy"></p>
+          <div class="scene-divider"></div>
+          <p class="focus-label">WHAT WILL YOU REMEMBER?</p>
+          <div class="actions" id="choices" aria-live="polite"></div>
+          <div class="navigation" id="navigation"></div>
+        </section>
+
+        <section class="story-panel" aria-live="polite">
+          <div class="panel-title"><span class="small-icon">▤</span><span>THE HOUSE'S RECORD</span><span class="line"></span><button id="clear-record" type="button">CLEAR</button></div>
+          <div class="story-log house-record" id="story-log"></div>
+        </section>
       </div>
-      <div class="memory-meter"><p class="label">Event reconstruction</p><div class="meter"><i id="meter"></i></div><p class="meter-copy" id="meter-copy">The first detail is missing.</p></div>
-      <section class="journal"><p class="label">Your record</p><p id="journal">“The house should not remember me. It keeps trying.”</p></section>
-    </aside>
-    <section>
-      <h1 class="title">The House <em>That Remembers</em></h1>
-      <div class="scene" id="scene" data-room="hall"><div class="door" id="door"><i></i></div><div class="glow"></div><div class="scene-text"><h2 id="room-title">The Hallway</h2><p id="room-copy">It was not here when you arrived. A child’s bedroom door stands where the stairs should be.</p></div></div>
-      <div class="choices" id="choices"></div>
+
+      <aside class="sidebar">
+        <section class="side-card house-sidebar-card">
+          <div class="panel-title"><span class="small-icon">⌂</span><span>ROOMS OF INHERITANCE</span></div>
+          <div class="room-list" id="room-list" aria-label="Unlocked rooms">
+            <button type="button" class="room-button" data-room="hall">01 · The Hall <span class="room-state"></span></button>
+            <button type="button" class="room-button" data-room="photographs" disabled>02 · Photograph Room <span class="room-state"></span></button>
+            <button type="button" class="room-button" data-room="nursery" disabled>03 · The Nursery <span class="room-state"></span></button>
+            <button type="button" class="room-button" data-room="basement" disabled>04 · Below the House <span class="room-state"></span></button>
+          </div>
+        </section>
+
+        <section class="side-card house-sidebar-card">
+          <div class="panel-title"><span class="small-icon">◉</span><span>EVENT RECONSTRUCTION</span><span class="line"></span></div>
+          <div class="house-meter" role="progressbar" aria-label="Memory reconstructed" aria-valuemin="0" aria-valuemax="100"><span id="meter-fill"></span></div>
+          <p class="house-note" id="meter-copy">The first detail is missing.</p>
+        </section>
+
+        <section class="side-card house-sidebar-card">
+          <div class="panel-title"><span class="small-icon">▧</span><span>YOUR RECORD</span></div>
+          <p class="house-journal" id="journal">“The house should not remember me. It keeps trying.”</p>
+          <ul class="memory-list" id="memory-list"></ul>
+        </section>
+
+        <section class="side-card help-card">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <p>Investigate details to recover what happened. Or suppress a memory and see what the house keeps for itself. Your choices shape the final recollection.</p>
+        </section>
+      </aside>
     </section>
+    <footer><span>THE HOUSE KNOWS WHAT YOU FORGOT</span><span>EVERY ROOM LEADS SOMEWHERE</span></footer>
   </main>
-</div>
-<div class="ending" id="ending"><div class="ending-card"><p class="label" id="ending-label">The final memory</p><h2 id="ending-title">You built this place.</h2><p id="ending-copy"></p><button id="again" type="button">Remember again</button></div></div>
-<script>
-(() => {'use strict';
-const rooms={hall:{title:'The Hallway',copy:'It was not here when you arrived. A child’s bedroom door stands where the stairs should be.',choices:[['Investigate the door','The brass handle is warm.','nursery','investigate'],['Suppress the memory','Look away before it notices.','photographs','suppress']]},photographs:{title:'The Photograph Room',copy:'One old photograph has become a window. In the reflection, you are holding a box labeled: KEEP CLOSED.',choices:[['Touch the photograph','Its surface ripples like water.','nursery','investigate'],['Turn it face down','The house rearranges behind you.','basement','suppress']]},nursery:{title:'The Nursery',copy:'Your childhood toys are arranged around an empty bed. One toy has a recording of your voice saying, “We can’t leave her.”',choices:[['Play the whole recording','The forgotten event begins to return.','basement','investigate'],['Suppress the voice','Place the toy in the closet.','basement','suppress']]},basement:{title:'The Room Below the House',copy:'There are no foundations here. Only your memories, stacked like timber, holding a house upright.',choices:[['Open the final door','Remember what happened that night.','end','investigate'],['Keep every door closed','Protect yourself from the truth.','end','suppress']]}};
-let state={room:'hall',progress:0,investigated:0,suppressed:0};
-const scene=document.getElementById('scene'),choices=document.getElementById('choices'),meter=document.getElementById('meter'),copy=document.getElementById('meter-copy'),journal=document.getElementById('journal'),ending=document.getElementById('ending');
-function unlock(id){document.querySelectorAll('.room').forEach(b=>{if(b.dataset.room===id)b.disabled=false})}
-function render(){const r=rooms[state.room];scene.dataset.room=state.room;scene.classList.remove('shift');void scene.offsetWidth;scene.classList.add('shift');document.getElementById('room-title').textContent=r.title;document.getElementById('room-copy').textContent=r.copy;document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===state.room));choices.innerHTML='';r.choices.forEach(c=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<b>'+c[0]+'</b>'+c[1];b.onclick=()=>choose(c[2],c[3]);choices.append(b)});meter.style.width=state.progress+'%';}
-function choose(next,type){if(type==='investigate')state.investigated++;else state.suppressed++;state.progress=Math.min(100,state.progress+28);unlock(next==='end'?state.room:next);if(type==='investigate')journal.textContent='“Something I buried has found a doorway.”';else journal.textContent='“I pretend not to see the house changing.”';copy.textContent=state.progress<60?'A second detail has appeared.':'The reconstruction is nearly complete.';if(next==='end'){showEnding();return}state.room=next;render()}
-function showEnding(){const remembering=state.investigated>state.suppressed;ending.classList.add('show');document.getElementById('ending-label').textContent=remembering?'Truth recovered':'Truth suppressed';document.getElementById('ending-title').textContent=remembering?'You built this place.':'The house lets you forget.';document.getElementById('ending-copy').textContent=remembering?'At nineteen, you locked your younger self inside a burning house to escape the memory. The building was never haunted. It grew around the part of you that survived—and waited for you to come home.':'You close the final door. The house accepts the lie and changes every room back into the place you remember. You remain inside. The house is quiet now.':""}
-document.querySelectorAll('.room').forEach(b=>b.onclick=()=>{state.room=b.dataset.room;render()});document.getElementById('again').onclick=()=>location.reload();render();})();
-</script>
+
+  <section class="house-ending" id="ending" role="dialog" aria-modal="true" aria-labelledby="ending-title" aria-describedby="ending-copy">
+    <div class="house-ending-card">
+      <p class="eyebrow" id="ending-label">THE FINAL MEMORY</p>
+      <h2 id="ending-title">You built this place.</h2>
+      <p id="ending-copy"></p>
+      <button class="play-link" type="button" id="again">WALK THROUGH AGAIN <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      'use strict';
+      const SAVE_KEY = 'house-that-remembers-save-v2';
+      const roomOrder = ['hall', 'photographs', 'nursery', 'basement'];
+      const rooms = {
+        hall: {
+          title: 'The Hallway', type: 'THE HOUSE THAT WASN’T THERE', number: '01',
+          copy: 'It was not here when you arrived. A child’s bedroom door stands where the stairs should be. Dust gathers everywhere except around the brass handle.',
+          detail: 'A line of pencil marks hides beneath the wallpaper. The smallest is dated nineteen years ago. Beside it, someone wrote your name.',
+          journal: '“The house should not remember me. It keeps trying.”', next: 'photographs'
+        },
+        photographs: {
+          title: 'The Photograph Room', type: 'A FAMILY IN STILLNESS', number: '02',
+          copy: 'Frames cover every wall, though you remember no family photographs. In each picture, the same child stands a little farther from the camera.',
+          detail: 'One frame is turned toward the wall. In its glass, you see two children holding hands—and your own reflection standing alone.',
+          journal: '“There were two of us. I know there were.”', next: 'nursery'
+        },
+        nursery: {
+          title: 'The Nursery', type: 'THE ROOM LEFT BEHIND', number: '03',
+          copy: 'A mobile turns above an empty bed. The wallpaper is patterned with tiny moons. Something has scratched a message into the inside of the door.',
+          detail: 'The message is written in your childhood hand: “You promised you would come back for me.” The door handle turns by itself.',
+          journal: '“I made a promise here. I was too young to understand it.”', next: 'basement'
+        },
+        basement: {
+          title: 'Below the House', type: 'THE FIRST AND LAST ROOM', number: '04',
+          copy: 'The basement is full of packed boxes, all labeled with your name. At the far end, a small light shines beneath a door that should lead outside.',
+          detail: 'Inside the last box is a house key and a drawing: two children beneath a dark window. On the back, in your handwriting: “I’m sorry I left you here.”',
+          journal: '“I remember now. The house was built around the day I left.”', next: null
+        }
+      };
+      const freshState = () => ({ room: 'hall', unlocked: ['hall'], decisions: {}, clues: [], investigated: 0, suppressed: 0, log: [], ended: false });
+      let state = load();
+      const $ = id => document.getElementById(id);
+      const safeState = value => {
+        const fresh = freshState();
+        if (!value || typeof value !== 'object') return fresh;
+        const unlocked = Array.isArray(value.unlocked) ? value.unlocked.filter(id => roomOrder.includes(id)) : ['hall'];
+        const room = rooms[value.room] && unlocked.includes(value.room) ? value.room : 'hall';
+        const decisions = value.decisions && typeof value.decisions === 'object' ? value.decisions : {};
+        return { ...fresh, ...value, room, unlocked: unlocked.length ? unlocked : ['hall'], decisions, clues: Array.isArray(value.clues) ? value.clues.filter(id => roomOrder.includes(id)) : [], log: Array.isArray(value.log) ? value.log.slice(-24) : [] };
+      };
+      function load() {
+        try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY)); return saved && saved.version === 2 ? safeState(saved.state) : freshState(); }
+        catch (_) { return freshState(); }
+      }
+      function save() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 2, state })); $('save-status').textContent = 'AUTOSAVED'; }
+        catch (_) { $('save-status').textContent = 'NO SAVE'; }
+      }
+      function addLog(text) {
+        const stamp = `${String(11 + (state.log.length % 8)).padStart(2, '0')}:${String((47 + state.log.length * 7) % 60).padStart(2, '0')}`;
+        state.log.push({ text, stamp }); if (state.log.length > 24) state.log.shift(); renderLog();
+      }
+      function renderLog() {
+        const list = $('story-log'); list.replaceChildren();
+        [...state.log].reverse().slice(0, 7).forEach(entry => {
+          const p = document.createElement('p'); p.className = 'log-entry';
+          const time = document.createElement('time'); time.textContent = entry.stamp;
+          const text = document.createElement('span'); text.textContent = entry.text;
+          p.append(time, text); list.append(p);
+        });
+      }
+      function investigate() {
+        const room = rooms[state.room];
+        if (state.clues.includes(state.room)) { addLog('You have already searched this room. The house has nothing new to show you.'); render(); save(); return; }
+        state.clues.push(state.room);
+        $('journal').textContent = `“${room.detail}”`;
+        addLog(`Memory recovered in ${room.title.toLowerCase()}. The detail feels borrowed.`);
+        render(); save();
+      }
+      function choose(type) {
+        const room = rooms[state.room];
+        if (state.decisions[state.room]) return;
+        state.decisions[state.room] = type;
+        if (type === 'investigate') {
+          state.investigated++;
+          $('journal').textContent = `“${room.journal}”`;
+          addLog(`You let the memory return: ${room.title.toLowerCase()}.`);
+        } else {
+          state.suppressed++;
+          $('journal').textContent = '“It is easier not to look. The house keeps the memory anyway.”';
+          addLog(`You turn away from ${room.title.toLowerCase()}. Something shifts behind the walls.`);
+        }
+        if (room.next && !state.unlocked.includes(room.next)) state.unlocked.push(room.next);
+        if (!room.next) { state.ended = true; addLog('The last door opens. The house remembers everything.'); }
+        render(); save();
+        if (!room.next) showEnding();
+      }
+      function showEnding() {
+        const remembered = state.investigated >= state.suppressed;
+        $('ending-label').textContent = remembered ? 'TRUTH RECOVERED' : 'TRUTH SUPPRESSED';
+        $('ending-title').textContent = remembered ? 'You built this place.' : 'The house keeps you.';
+        $('ending-copy').textContent = remembered
+          ? 'You remember the promise, the empty room, and the day you left. The house was never trying to trap you. It was waiting for you to come back and remember your sibling.'
+          : 'You leave the boxes unopened. The door outside swings wide, but the house follows in the silence. Somewhere upstairs, a child begins to count.';
+        $('ending').classList.add('show'); $('again').focus();
+      }
+      function renderRooms() {
+        document.querySelectorAll('.room-button').forEach(button => {
+          const id = button.dataset.room; const isUnlocked = state.unlocked.includes(id);
+          button.disabled = !isUnlocked; button.classList.toggle('active', state.room === id);
+          button.setAttribute('aria-current', state.room === id ? 'location' : 'false');
+          button.querySelector('.room-state').textContent = state.decisions[id] ? 'REMEMBERED' : isUnlocked ? (state.clues.includes(id) ? 'FOUND' : '') : 'LOCKED';
+        });
+      }
+      function renderMemories() {
+        const list = $('memory-list'); list.replaceChildren();
+        roomOrder.forEach((id, index) => {
+          const item = document.createElement('li'); if (state.clues.includes(id)) item.classList.add('found');
+          const icon = document.createElement('i'); icon.textContent = state.clues.includes(id) ? '✓' : String(index + 1).padStart(2, '0');
+          const label = document.createElement('span'); label.textContent = state.clues.includes(id) ? rooms[id].title : 'Unrecovered detail';
+          item.append(icon, label); list.append(item);
+        });
+      }
+      function makeChoice(title, detail, action, disabled) {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'action-button house-choice'; button.disabled = disabled;
+        const strong = document.createElement('strong'); strong.textContent = title;
+        const small = document.createElement('span'); small.textContent = detail;
+        const mark = document.createElement('i'); mark.className = 'action-icon'; mark.textContent = title.startsWith('Investigate') ? '⌕' : '↘';
+        button.append(strong, small, mark); button.addEventListener('click', action); return button;
+      }
+      function render() {
+        const room = rooms[state.room]; const complete = Object.keys(state.decisions).length;
+        $('scene').dataset.room = state.room; $('room-title').textContent = room.title; $('location-type').textContent = room.type;
+        $('room-copy').textContent = room.copy; $('room-number').textContent = room.number; $('memory-label').textContent = `MEMORY ${room.number}`;
+        $('chapter-label').textContent = `MEMORY ${room.number} / 04`;
+        const progress = Math.round(complete / roomOrder.length * 100);
+        $('meter-fill').style.width = `${progress}%`; $('meter-fill').parentElement.setAttribute('aria-valuenow', String(progress));
+        $('meter-copy').textContent = progress === 100 ? 'The whole event returns. You know what happened.' : progress === 0 ? 'The first detail is missing.' : `${complete} of 4 memories reconstructed. The house is beginning to open.`;
+        const choices = $('choices'); choices.replaceChildren();
+        const decision = state.decisions[state.room];
+        const clueFound = state.clues.includes(state.room);
+        if (!clueFound) {
+          const caption = document.createElement('p'); caption.className = 'choice-caption'; caption.textContent = 'A DETAIL IS WAITING IN THIS ROOM'; choices.append(caption);
+          choices.append(makeChoice('Investigate the room', 'Look closer at what the house left behind', investigate, false));
+        } else {
+          const caption = document.createElement('p'); caption.className = 'choice-caption'; caption.textContent = 'THE MEMORY IS IN YOUR HANDS'; choices.append(caption);
+        }
+        choices.append(makeChoice(decision ? (decision === 'investigate' ? 'Memory accepted' : 'Memory suppressed') : 'Let the memory return', 'Stay with the detail, even if it hurts', () => choose('investigate'), Boolean(decision) || state.ended));
+        choices.append(makeChoice(decision ? 'Choice recorded' : 'Turn away from the memory', 'Leave the detail buried for now', () => choose('suppress'), Boolean(decision) || state.ended));
+        const navigation = $('navigation'); navigation.replaceChildren();
+        if (room.next && state.unlocked.includes(room.next)) {
+          const next = document.createElement('button'); next.type = 'button'; next.className = 'nav-button'; next.textContent = `CONTINUE › ${rooms[room.next].title.toUpperCase()}`;
+          next.disabled = !decision; next.addEventListener('click', () => { state.room = room.next; render(); save(); }); navigation.append(next);
+        } else if (room.next) {
+          const hint = document.createElement('p'); hint.className = 'house-note'; hint.textContent = 'Choose what to do with this memory to reveal the next room.'; navigation.append(hint);
+        } else if (!state.ended) {
+          const hint = document.createElement('p'); hint.className = 'house-note'; hint.textContent = 'This is the last room. Decide what you are ready to remember.'; navigation.append(hint);
+        }
+        renderRooms(); renderMemories(); renderLog();
+        if (state.ended && !$('ending').classList.contains('show')) showEnding();
+      }
+      document.querySelectorAll('.room-button').forEach(button => button.addEventListener('click', () => {
+        if (!state.unlocked.includes(button.dataset.room)) return;
+        state.room = button.dataset.room; render(); save();
+      }));
+      $('clear-record').addEventListener('click', () => { state.log = []; renderLog(); save(); });
+      $('restart-button').addEventListener('click', () => {
+        if (!window.confirm('Start over? Your recovered memories and choices will be erased.')) return;
+        localStorage.removeItem(SAVE_KEY); state = freshState(); $('ending').classList.remove('show'); $('journal').textContent = '“The house should not remember me. It keeps trying.”'; render(); save();
+      });
+      $('again').addEventListener('click', () => {
+        localStorage.removeItem(SAVE_KEY); state = freshState(); $('ending').classList.remove('show'); $('journal').textContent = '“The house should not remember me. It keeps trying.”'; render(); save();
+      });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('ending').classList.contains('show')) event.preventDefault(); });
+      if (!state.log.length) addLog('The house is quiet. A child’s bedroom door stands where the stairs should be.');
+      render(); save();
+    })();
+  </script>
 </body>
 </html>
