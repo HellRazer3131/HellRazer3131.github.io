@@ -1,134 +1,276 @@
-const rules = [
-  { apartment: '14-A', title: 'Never look through the peephole', text: 'The door may remember your eye.', action: 'look' },
-  { apartment: '8-C', title: 'Answer every phone call', text: 'Silence makes the caller impatient.', action: 'phone' },
-  { apartment: '19-F', title: 'Keep the lights off', text: 'What is visible may notice you.', action: 'light' },
-  { apartment: '2-B', title: 'Leave food outside the door', text: 'Do not remove it once placed.', action: 'food' }
-];
+(() => {
+  'use strict';
 
-const extraRooms = [
-  { apartment: '—', title: 'The elevator obeys no panel', text: 'A floor from before the building existed.', action: 'memory' },
-  { apartment: 'UNKNOWN', title: 'Name the tenant', text: 'The building has given you the wrong memories.', action: 'memory' }
-];
+  const SAVE_KEY = 'last-tenant-save-v2';
+  const rules = [
+    { title: 'Never look through the peephole.', description: 'The door may remember your eye.', hint: 'The peephole looks wet in the dark.', good: 'You kept your eye from the door. Something on the other side exhales.', bad: 'An eye blinks back. It is your eye, but much older.', violation: 'You looked through the peephole.' },
+    { title: 'Answer every phone call.', description: 'Silence makes the caller impatient.', hint: 'The phone rings twice. Then waits.', good: 'You answer. Your own voice says: “You still have time.”', bad: 'The caller stops speaking. Then your apartment phone rings from inside the wall.', violation: 'You let the phone ring unanswered.' },
+    { title: 'Keep the lights off.', description: 'What is visible may notice you.', hint: 'The switch is warm, though the bulb is cold.', good: 'You leave the lights off. A shape passes across the window.', bad: 'The room lights up. The shape outside stops moving.', violation: 'You turned on the lights.' },
+    { title: 'Leave food outside the door.', description: 'Do not bring the plate back inside.', hint: 'There is a chipped plate under the sink.', good: 'You leave the plate in the hall. In the morning, it is clean.', bad: 'The plate remains untouched. Something scratches the door from the hallway.', violation: 'You did not leave food outside.' }
+  ];
 
-let ruleIndex = 0;
-let residentDistance = 8;
-let nights = 0;
-let lampOn = true;
-let memoryFragments = 0;
-let usedPhones = 0;
+  const rooms = {
+    apartment: { name: 'Apartment 14-A', type: 'THE RESIDENTIAL WING', desc: 'A one-room apartment with a view of the neighboring wall. The wallpaper lifts in a corner near the bed. The door is locked from the inside, though you do not remember locking it.', exits: ['hall'], art: 'room' },
+    hall: { name: 'Fourteenth-floor hallway', type: 'THE RESIDENTIAL WING', desc: 'A narrow corridor runs beneath weak amber bulbs. Identical doors line the walls. At the far end, the elevator indicator glows on a floor that does not exist.', exits: ['apartment', 'stairs', 'elevator'], art: 'hall' },
+    stairs: { name: 'Stairwell', type: 'EMERGENCY EXIT', desc: 'The concrete stairs spiral down into darkness. The handrail is worn smooth, as if thousands of hands have gripped it while climbing up. No one seems to have walked down.', exits: ['hall', 'laundry', 'basement'], art: 'stairs' },
+    elevator: { name: 'The elevator', type: 'BUILDING TRANSPORT', desc: 'The brass panel has five buttons. A sixth button has been scratched into the metal by hand. It is warm to the touch.', exits: ['hall'], art: 'elevator' },
+    laundry: { name: 'Laundry room', type: 'LOWER LEVEL', desc: 'A single fluorescent tube flickers over the machines. One washer turns slowly, though its unplugged cord lies coiled on the floor.', exits: ['stairs', 'basement'], art: 'laundry' },
+    basement: { name: 'Basement records', type: 'RESTRICTED ACCESS', desc: 'The basement smells of wet paper. Rows of mailboxes have been removed from the wall, leaving pale rectangles. A desk lamp burns without a cord.', exits: ['stairs', 'laundry'], art: 'basement' },
+    original: { name: 'Apartment 14-A (again)', type: 'A FLOOR THAT WASN’T THERE', desc: 'The door opens on a copy of your apartment, but the furniture is arranged for someone smaller. A family photograph rests face down on the table.', exits: ['elevator'], art: 'original' }
+  };
 
-const els = {
-  apartment: document.querySelector('#apartment'), ruleTitle: document.querySelector('#rule-title'),
-  ruleText: document.querySelector('#rule-text'), notebook: document.querySelector('#notebook'),
-  distance: document.querySelector('#distance'), distanceBar: document.querySelector('#distance-bar'),
-  environment: document.querySelector('#environment'), ending: document.querySelector('#ending'),
-  endingTitle: document.querySelector('#ending-title'), endingText: document.querySelector('#ending-text')
-};
+  const initial = () => ({ night: 1, room: 'apartment', distance: 8, memory: 0, evidence: { ledger: false, photograph: false, key: false }, ruleDone: false, ruleViolated: false, actionFlags: {}, log: [], notebook: '“I should write down the rules before I forget them.”', won: false, sound: false });
+  let state = load();
+  const $ = id => document.getElementById(id);
+  const ui = { night: $('night-label'), apartment: $('apartment-number'), doorNumber: $('art-door-number'), locType: $('location-type'), locName: $('location-name'), desc: $('scene-description'), time: $('time-label'), actions: $('actions'), nav: $('navigation'), ruleTitle: $('rule-title'), ruleDesc: $('rule-description'), ruleStatus: $('rule-status'), ruleHint: $('rule-hint'), ruleFill: $('rule-progress-fill'), distance: $('resident-distance'), residentFill: $('resident-fill'), residentNote: $('resident-note'), evidence: $('evidence-list'), notebook: $('notebook-entry'), log: $('story-log'), shadow: $('art-shadow'), scene: $('scene-card'), modal: $('modal') };
 
-function write(text) {
-  const p = document.createElement('p');
-  p.textContent = text;
-  els.notebook.prepend(p);
-  while (els.notebook.children.length > 7) els.notebook.lastElementChild.remove();
-}
-
-function render() {
-  const room = rules[ruleIndex];
-  els.apartment.textContent = room.apartment;
-  els.ruleTitle.textContent = room.title;
-  els.ruleText.textContent = room.text;
-  els.distance.textContent = `${residentDistance} floor${residentDistance === 1 ? '' : 's'}`;
-  els.distanceBar.style.width = `${Math.max(8, residentDistance * 12.5)}%`;
-  els.environment.classList.toggle('dark', !lampOn);
-}
-
-function breakRule(reason) {
-  residentDistance = Math.max(1, residentDistance - 1);
-  write(`Rule broken: ${reason}.`);
-  if (nights > 1 && Math.random() > .55) write('I did not write that last line.');
-  render();
-  if (residentDistance === 1) setTimeout(() => endGame(false), 350);
-}
-
-function obeyRule(action) {
-  const expected = rules[ruleIndex].action;
-  if (action === expected) {
-    memoryFragments++;
-    write(`You obeyed the rule. A memory remains: ${['a red elevator', 'your original key', 'someone calling you tenant'][memoryFragments % 3]}.`);
+  function load() {
+    try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY)); return saved && saved.version === 2 ? { ...initial(), ...saved.state } : initial(); }
+    catch (_) { return initial(); }
   }
-}
-
-function endGame(escaped) {
-  if (escaped) {
-    els.endingTitle.textContent = 'You found 14-A';
-    els.endingText.textContent = 'The original key turns. For the first time, the hallway is behind you. You remember that you have lived here for nineteen years—and that the resident moving closer was always you.';
-  } else {
-    els.endingTitle.textContent = 'A new tenant arrived';
-    els.endingText.textContent = 'The hallway settles. A different apartment number appears on the door, and the building carefully removes another name from your memory.';
+  function save() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 2, state })); $('save-status').textContent = 'AUTOSAVED'; }
+    catch (_) { $('save-status').textContent = 'NO SAVE'; }
   }
-  els.ending.showModal();
-}
-
-document.querySelector('#peephole').addEventListener('click', () => {
-  breakRule('you looked through the peephole');
-  write('There is no hallway outside. There is only your face, older than it should be.');
-});
-
-document.querySelector('#phone').addEventListener('click', () => {
-  usedPhones++;
-  obeyRule('phone');
-  write(usedPhones === 1 ? 'A voice whispers: “Do not trust the number on the door.”' : 'The voice on the line knows your childhood home.');
-});
-
-document.querySelector('#light-switch').addEventListener('click', () => {
-  lampOn = !lampOn;
-  if (rules[ruleIndex].action === 'light') breakRule('you turned on a light');
-  else obeyRule('light');
-  render();
-});
-
-document.querySelector('#food').addEventListener('click', () => {
-  obeyRule('food');
-  write('A chipped plate waits outside 14-A. It was not in the apartment a moment ago.');
-});
-
-document.querySelector('#door').addEventListener('click', () => {
-  if (rules[ruleIndex].action === 'look') breakRule('you opened the hallway door');
-  else write('The hallway changes when you stop looking at it.');
-});
-
-document.querySelector('#sleep-button').addEventListener('click', () => {
-  nights++;
-  lampOn = true;
-  ruleIndex = (ruleIndex + 1) % rules.length;
-  if (nights === 3) write('You wake up knowing that you have always been alone here.');
-  if (nights >= 5) {
-    ruleIndex = extraRooms[Math.random() > .5 ? 0 : 1] === extraRooms[0] ? 4 : 5;
+  function log(text, kind = '') {
+    const stamp = `${String(11 + (state.log.length % 8)).padStart(2, '0')}:${String((47 + state.log.length * 7) % 60).padStart(2, '0')}`;
+    state.log.push({ text, kind, stamp }); if (state.log.length > 30) state.log.shift(); renderLog(); save();
+  }
+  function renderLog() {
+    ui.log.replaceChildren();
+    [...state.log].reverse().slice(0, 9).forEach(item => {
+      const p = document.createElement('p'); p.className = `log-entry ${item.kind || ''}`;
+      const time = document.createElement('time'); time.textContent = item.stamp;
+      const span = document.createElement('span'); span.textContent = item.text;
+      p.append(time, span); ui.log.append(p);
+    });
+  }
+  function button(label, detail, icon, fn, disabled = false) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'action-button'; b.disabled = disabled;
+    const strong = document.createElement('strong'); strong.textContent = label;
+    const small = document.createElement('span'); small.textContent = detail;
+    const mark = document.createElement('i'); mark.className = 'action-icon'; mark.textContent = icon;
+    b.append(strong, small, mark); b.addEventListener('click', fn); ui.actions.append(b);
+  }
+  function moveButton(id) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'nav-button'; b.innerHTML = `GO TO <span>›</span> ${rooms[id].name.toUpperCase()}`;
+    b.addEventListener('click', () => move(id)); ui.nav.append(b);
+  }
+  function setEvidence(key, label) {
+    if (state.evidence[key]) { log(`You already took the ${label.toLowerCase()}.`); return false; }
+    state.evidence[key] = true; state.memory++;
+    log(`Memory recovered: ${label}. The memory feels borrowed.`, 'memory');
+    state.notebook = `“${label}. I remember this now. I think.”`;
+    showModal('A MEMORY RETURNS', label, evidenceCopy[key], [{ label: 'CLOSE', action: closeModal }]);
+    return true;
+  }
+  const evidenceCopy = {
+    ledger: 'Your name appears in the tenant ledger. The move-in date is nineteen years ago. Every year after that has been crossed out in your own handwriting.',
+    photograph: 'The photograph shows you as a child beside a younger sibling. Behind you, in the dark window, stands the shape from the hallway.',
+    key: 'A brass key, worn smooth. The tag reads 14-A. On the back, someone has scratched: “You were never the new tenant.”'
+  };
+  function showModal(eyebrow, title, copy, choices) {
+    $('modal-eyebrow').textContent = eyebrow; $('modal-title').textContent = title; $('modal-copy').textContent = copy;
+    const wrap = $('modal-actions'); wrap.replaceChildren();
+    choices.forEach(choice => { const b = document.createElement('button'); b.textContent = choice.label; b.addEventListener('click', choice.action); wrap.append(b); });
+    if (!ui.modal.open) ui.modal.showModal();
+  }
+  function closeModal() { if (ui.modal.open) ui.modal.close(); }
+  function violate(text) {
+    if (state.ruleViolated) { log(text); return; }
+    state.ruleViolated = true; state.distance = Math.max(0, state.distance - 2);
+    log(`${text} The other tenant moves closer.`, 'ominous');
+    ui.scene.classList.remove('shake'); void ui.scene.offsetWidth; ui.scene.classList.add('shake');
+    if (state.distance === 0) setTimeout(() => lose(), 500);
+  }
+  function obey(text) {
+    if (state.ruleDone) { log(text); return; }
+    state.ruleDone = true; state.distance = Math.min(8, state.distance + 1);
+    log(text, 'memory'); state.notebook = `“I followed the rule. The thing in the hall moved away.”`;
+  }
+  function tickDread(text) {
+    state.distance = Math.max(0, state.distance - 1); log(text, 'ominous');
+    if (state.distance === 0) setTimeout(() => lose(), 500);
+  }
+  function act(id) {
+    const room = state.room;
+    if (id === 'sleep') { sleep(); return; }
+    if (id === 'peek') {
+      if (state.night === 1 && !state.ruleViolated) violate(rules[(state.night - 1) % 4].violation);
+      log('The hall is empty. In the glass, your reflection keeps looking after you turn away.', 'ominous'); state.actionFlags.peek = true;
+    } else if (id === 'phone') {
+      state.actionFlags.phone = true;
+      if (state.night === 2 && !state.ruleDone) obey('You answered. A familiar voice says: “Find the photograph.”');
+      else log(state.night > 2 ? 'The caller says your name, then the name of the sibling you cannot remember.' : 'The phone rings once. When you lift it, someone is breathing in time with you.');
+      if (state.night === 1) log('The phone is not connected to a wall.');
+    } else if (id === 'light') {
+      state.actionFlags.lights = !state.actionFlags.lights;
+      if (state.night === 3 && state.actionFlags.lights && !state.ruleDone) violate(rules[2].violation);
+      else if (state.night === 3 && !state.actionFlags.lights) obey('You leave the lights off. A shape passes across the window.');
+      else log(state.actionFlags.lights ? 'The light reveals a second shadow beside your own.' : 'The room sinks into darkness. Something in the wall stops scratching.');
+    } else if (id === 'food') {
+      state.actionFlags.food = true;
+      if (state.night === 4 && !state.ruleDone) obey('You leave the plate outside. From the hall, something whispers “thank you.”');
+      else log('You set the chipped plate outside the door. By the time you look again, it is clean.');
+    } else if (id === 'bed') {
+      if (!state.ruleDone && !state.ruleViolated) {
+        violate('You are going to sleep without following tonight’s rule.');
+        if (state.distance === 0) return;
+      }
+      sleep();
+    } else if (id === 'door') {
+      if (room === 'apartment') {
+        if (state.night === 4 && !state.actionFlags.food) violate('You left the food inside.');
+        state.actionFlags.door = true; move('hall');
+      } else log('The apartment door is far behind you. You hear it open, but do not turn around.');
+    } else if (id === 'ledger') {
+      if (setEvidence('ledger', 'The tenant ledger')) state.notebook = '“Nineteen years. I have been here nineteen years.”';
+    } else if (id === 'photo') {
+      if (setEvidence('photograph', 'The family photograph')) state.notebook = '“My sibling was real. They were trying to reach me.”';
+    } else if (id === 'key') {
+      if (setEvidence('key', 'The original key')) state.notebook = '“I was never the new tenant. I need to remember why I stayed.”';
+    } else if (id === 'washer') {
+      log('The washer turns. Through its round glass you see a hallway, and someone standing at the far end.');
+      if (!state.actionFlags.washer) { state.actionFlags.washer = true; state.memory++; }
+    } else if (id === 'listen') {
+      log('A child counts to nineteen behind the wall. On the twentieth number, the building goes quiet.', 'ominous');
+      if (!state.actionFlags.listen) { state.actionFlags.listen = true; state.memory++; }
+    } else if (id === 'panel') {
+      if (state.evidence.key && state.evidence.ledger && state.evidence.photograph) {
+        showModal('THE UNLISTED FLOOR', 'The elevator knows your name.', 'The brass key fits the scratched button. The elevator descends, though the indicator climbs. What do you want to do?', [
+          { label: 'LEAVE ALONE', action: () => { closeModal(); win(false); } },
+          { label: 'CALL FOR YOUR SIBLING', action: () => { closeModal(); win(true); } }
+        ]);
+      } else {
+        log('The hidden button does not move. You need to remember why this floor matters.');
+        tickDread('A slow footstep sounds from inside the elevator.');
+      }
+    } else if (id === 'elevator') {
+      log('You press the lobby button. The doors open on the same hallway.');
+      if (!state.actionFlags.elevator) { state.actionFlags.elevator = true; state.memory++; }
+      move('hall');
+    }
+    render(); save();
+  }
+  function actionsForRoom() {
+    const room = state.room;
+    if (room === 'apartment') {
+      button('Look through the peephole', 'Check whether the hallway is empty', '◉', () => act('peek'));
+      button('Answer the phone', 'The line is ringing', '⌁', () => act('phone'));
+      button(state.actionFlags.lights ? 'Turn the lights off' : 'Turn the lights on', 'The switch is beside the door', '✳', () => act('light'));
+      button(state.actionFlags.food ? 'Plate is in the hall' : 'Leave food outside', 'A chipped plate waits by the sink', '◌', () => act('food'), state.actionFlags.food);
+      button('Listen at the wall', 'Something moves inside the plaster', '⋮', () => act('listen'));
+      button('Go to sleep', 'The room changes when you wake', '⌁', () => act('bed'));
+      button('Open the apartment door', 'Step into the fourteenth-floor hall', '↗', () => act('door'));
+    } else if (room === 'hall') {
+      button('Listen at the wall', 'The sound comes from apartment 14-A', '⋮', () => act('listen'));
+      button('Check the elevator', 'The indicator is showing an impossible floor', '↕', () => act('elevator'));
+      button('Look through 14-A', 'The key turns from this side too', '⌂', () => move('apartment'));
+    } else if (room === 'stairs') {
+      button('Look down the stairwell', 'A light is moving below', '↓', () => { log('The light stops when you stop. You take the stairs back up.'); tickDread('The stairwell repeats the same landing.'); });
+      button('Go to sleep', 'You cannot sleep here', '⌁', () => log('You close your eyes. The building says your name.'));
+    } else if (room === 'elevator') {
+      button('Press the lobby button', 'Return to the residential floor', '↓', () => act('elevator'));
+      button('Press the scratched button', 'A floor has been added to the panel', '▣', () => act('panel'));
+      button('Read the panel', 'The scratched number looks familiar', '⌕', () => { log('Under the scratches: 14-A. Your handwriting.'); if (!state.actionFlags.panelRead) { state.actionFlags.panelRead = true; state.memory++; } });
+    } else if (room === 'laundry') {
+      button('Watch the washing machine', 'It has been running for years', '◉', () => act('washer'));
+      button('Search the lost-property shelf', 'A small brass key might fit your door', '⌕', () => setEvidence('key', 'The original key'));
+    } else if (room === 'basement') {
+      button('Read the tenant ledger', 'The book is open to a familiar name', '▤', () => setEvidence('ledger', 'The tenant ledger'));
+      button('Search the filing cabinet', 'A family photograph is wedged inside', '▧', () => setEvidence('photograph', 'The family photograph'));
+      button('Read the wall', 'Names have been scratched into the plaster', '⌕', () => { log('Your name is here, written over and over. The oldest one is nineteen years old.'); if (!state.actionFlags.names) { state.actionFlags.names = true; state.memory++; } });
+    } else if (room === 'original') {
+      button('Look at the family photograph', 'Your sibling is looking directly at you', '▧', () => setEvidence('photograph', 'The family photograph'));
+      button('Take the original key', 'The key has your initials', '⌕', () => setEvidence('key', 'The original key'));
+    }
+  }
+  function move(id) {
+    const current = rooms[state.room];
+    if (!current.exits.includes(id)) return;
+    if (state.room === 'apartment' && id === 'hall' && state.night === 4 && !state.actionFlags.food && !state.ruleViolated) violate(rules[3].violation);
+    if (state.room === 'elevator' && id === 'original') { state.room = id; log('The elevator opens onto the apartment you have been trying to forget.', 'memory'); }
+    else if (state.room === 'hall' && id === 'elevator' && state.evidence.key && state.evidence.ledger && state.evidence.photograph) { state.room = 'elevator'; log('The elevator panel recognizes the key in your pocket.'); }
+    else state.room = id;
+    if ((id === 'basement' || id === 'laundry') && !state.actionFlags.lowerLevel) { state.actionFlags.lowerLevel = true; log('A bell rings somewhere far above you. The resident has heard you.', 'ominous'); }
+    render(); save();
+  }
+  function sleep() {
+    if (state.night >= 7) { log('There is no more night left to spend.'); return; }
+    state.night++;
+    state.room = 'apartment'; state.distance = Math.max(1, state.distance - (state.ruleViolated ? 1 : 0));
+    state.ruleDone = false; state.ruleViolated = false; state.actionFlags = {}; state.actionFlags.lights = false;
+    const line = [
+      'You wake in a different apartment. The number on the door is almost familiar.',
+      'A phone rings somewhere in the walls. You wake before it stops.',
+      'The light switch is down. You do not remember touching it.',
+      'You wake to the smell of something warm outside your door.',
+      'The apartment is your childhood bedroom, arranged as if you never left.',
+      'A voice from the hallway calls you by your childhood name.',
+      'The building is holding its breath. This is the last night.'
+    ][Math.min(state.night - 2, 6)];
+    state.notebook = state.night > 4 ? '“I have always lived here. I have always been trying to leave.”' : state.notebook;
+    log(line, 'memory');
+    if (state.night === 5 && !state.evidence.photograph) log('You hear your sibling on the phone: “Find the photograph. Then come home.”', 'ominous');
+    if (state.night >= 7) { render(); showModal('THE LAST NIGHT', 'The hallway is waiting.', 'The elevator groans below. You have one last chance to remember what happened here.', [{ label: 'FACE THE BUILDING', action: closeModal }]); }
+    render(); save();
+  }
+  function renderEvidence() {
+    const entries = [['ledger', 'Tenant ledger'], ['photograph', 'Family photograph'], ['key', 'Original key']];
+    ui.evidence.replaceChildren();
+    entries.forEach(([key, label], index) => {
+      const row = document.createElement('div'); row.className = `evidence ${state.evidence[key] ? 'found' : ''}`;
+      const icon = document.createElement('i'); icon.textContent = state.evidence[key] ? '✓' : String(index + 1);
+      const text = document.createElement('span'); text.textContent = state.evidence[key] ? label : '???'; row.append(icon, text); ui.evidence.append(row);
+    });
+  }
+  function render() {
+    const room = rooms[state.room] || rooms.apartment; const rule = rules[(state.night - 1) % rules.length];
+    ui.night.textContent = `NIGHT ${String(state.night).padStart(2, '0')}`;
+    ui.apartment.textContent = state.room === 'apartment' ? ['14-A', '8-C', '19-F', '2-B'][(state.night - 1) % 4] : room.name.match(/14-A/) ? '14-A' : '—';
+    ui.doorNumber.textContent = ui.apartment.textContent; ui.locType.textContent = room.type; ui.locName.textContent = room.name; ui.desc.textContent = room.desc;
+    ui.time.textContent = `${String(11 + Math.floor(state.log.length / 5) % 5).padStart(2, '0')}:${String((47 + state.log.length * 7) % 60).padStart(2, '0')} PM`;
+    ui.ruleTitle.textContent = rule.title; ui.ruleDesc.textContent = rule.description;
+    ui.ruleStatus.textContent = state.ruleDone ? 'KEPT' : state.ruleViolated ? 'BROKEN' : 'UNREAD';
+    ui.ruleStatus.style.color = state.ruleDone ? '#b5a77f' : state.ruleViolated ? '#bd7668' : '';
+    ui.ruleFill.style.width = state.ruleDone ? '100%' : state.ruleViolated ? '20%' : '0%'; ui.ruleHint.textContent = state.ruleDone ? 'The hallway is quiet. For now.' : state.ruleViolated ? 'Do not let it get any closer.' : rule.hint;
+    ui.distance.textContent = state.distance; ui.residentFill.style.width = `${Math.max(3, (8 - state.distance) / 8 * 100)}%`;
+    ui.residentNote.textContent = state.distance > 6 ? 'Somewhere above you, a door clicks shut.' : state.distance > 3 ? 'Footsteps cross the ceiling. They stop over your room.' : state.distance > 0 ? 'The breathing is on the other side of the door.' : 'It is standing in the room.';
+    ui.shadow.classList.toggle('near', state.distance <= 3); $('scene-card').classList.toggle('dread', state.distance <= 3);
+    ui.notebook.textContent = state.notebook; renderEvidence(); renderLog();
+    ui.actions.replaceChildren(); ui.nav.replaceChildren(); actionsForRoom();
+    room.exits.forEach(moveButton);
+    if (state.room === 'hall') moveButton('stairs');
+    if (state.room === 'stairs') { moveButton('laundry'); moveButton('basement'); }
+    if (state.room === 'laundry') moveButton('basement');
+    if (state.room === 'basement') moveButton('laundry');
+    if (state.room === 'elevator' && state.evidence.key && state.evidence.ledger && state.evidence.photograph) moveButton('original');
+    if (state.room !== 'apartment' && state.room !== 'elevator') { const b = document.createElement('button'); b.className = 'nav-button'; b.textContent = 'RETURN TO APARTMENT ›'; b.addEventListener('click', () => move(state.room === 'stairs' ? 'hall' : state.room === 'laundry' || state.room === 'basement' ? 'stairs' : 'hall')); ui.nav.append(b); }
+    if (state.won) { ui.actions.replaceChildren(); ui.nav.replaceChildren(); }
+  }
+  function lose() {
+    if (state.won) return;
+    state.won = true; save();
+    showModal('THE BUILDING RECORD', 'A new tenant arrived.', 'By morning, the hallway is quiet. A different apartment number appears on the door. Somewhere in the building, a phone begins to ring.', [{ label: 'BEGIN AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]);
+  }
+  function win(callSibling) {
+    state.won = true; save();
+    const title = callSibling ? 'Someone answers.' : 'The door opens.';
+    const copy = callSibling ? 'You call your sibling’s name into the dark. A small hand finds yours. Behind you, the building shuts every door at once. Neither of you looks back.' : 'You step out into the morning. The building is still standing, but every window is dark. You remember nineteen years, and finally remember how to leave.';
+    showModal(callSibling ? 'A VOICE IN THE DARK' : 'ENDING: THE TENANT LEAVES', title, copy, [{ label: 'PLAY AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]);
   }
 
-  if (nights >= 5) {
-    const hidden = extraRooms[nights % 2];
-    els.apartment.textContent = hidden.apartment;
-    els.ruleTitle.textContent = hidden.title;
-    els.ruleText.textContent = hidden.text;
-  }
-  render();
-  write(`You slept. The building assigned apartment ${els.apartment.textContent}.`);
-  if (nights >= 7) {
-    if (memoryFragments >= 4) endGame(true);
-    else endGame(false);
-  }
-});
-
-document.querySelectorAll('#elevator button').forEach(button => {
-  button.addEventListener('click', () => {
-    const floor = button.dataset.floor;
-    const names = ['the basement service map', 'a tenant ledger', 'an apartment matching the one you grew up in', 'your missing younger sibling', 'a door numbered 14-A'];
-    write(`Elevator discovery: ${names[floor]}.`);
-    memoryFragments++;
+  $('modal-close').addEventListener('click', closeModal);
+  $('clear-record').addEventListener('click', () => { state.log = []; renderLog(); save(); });
+  $('restart-button').addEventListener('click', () => showModal('START OVER?', 'Forget what you learned?', 'Your current progress will be erased.', [{ label: 'KEEP PLAYING', action: closeModal }, { label: 'ERASE SAVE', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]));
+  $('sound-toggle').addEventListener('click', event => {
+    state.sound = !state.sound; event.currentTarget.textContent = state.sound ? 'SOUND ON' : 'SOUND OFF'; event.currentTarget.setAttribute('aria-pressed', String(state.sound));
+    if (state.sound) log('The building hums beneath the floorboards. (Ambient sound is not yet available.)'); save();
   });
-});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && ui.modal.open) closeModal();
+  });
 
-document.querySelector('#restart').addEventListener('click', () => location.reload());
-
-render();
+  if (!state.log.length) state.log.push({ text: 'The key is warm in your palm. The apartment door closes behind you.', kind: '', stamp: '11:47' });
+  render(); save();
+})();

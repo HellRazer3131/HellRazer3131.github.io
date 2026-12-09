@@ -2,69 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Last Tenant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="A quiet apartment horror game about rules, missing memories, and the tenant coming closer.">
+  <title>The Last Tenant — A Quiet Horror Game</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="game" aria-live="polite">
-    <header>
-      <div>
-        <p class="eyebrow">Apartment <span id="apartment">14-A</span></p>
-        <h1>The Last Tenant</h1>
-      </div>
-      <button id="sleep-button" type="button">Sleep</button>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="The Last Tenant home"><span class="mark">⌂</span> NIGHT REGISTER</a>
+      <div class="top-meta"><span id="night-label">NIGHT 01</span><span class="meta-divider"></span><span id="save-status">AUTOSAVED</span></div>
+      <button class="quiet-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound">SOUND OFF</button>
     </header>
 
-    <section id="scene" class="scene">
-      <div id="environment" class="environment">
-        <div id="window" class="window"><span></span></div>
-        <div id="door" class="door" role="button" tabindex="0"><small>HALLWAY</small></div>
-        <div id="phone" class="phone" role="button" tabindex="0" aria-label="Answer phone"><span></span></div>
-        <div id="chair" class="chair"></div>
-        <div id="peephole" class="peephole" role="button" tabindex="0" aria-label="Look through peephole"></div>
-        <div id="food" class="food" role="button" tabindex="0" aria-label="Place food outside door"></div>
-        <div id="light-switch" class="switch" role="button" tabindex="0" aria-label="Toggle lights"></div>
+    <section class="game-layout" aria-label="The Last Tenant game">
+      <div class="main-column">
+        <section class="title-row">
+          <div><p class="eyebrow">A small apartment horror game</p><h1>The Last <em>Tenant</em></h1></div>
+          <div class="apartment-stamp"><span>YOUR ROOM</span><strong id="apartment-number">14-A</strong></div>
+        </section>
+
+        <section class="scene-card" id="scene-card">
+          <div class="scene-art" id="scene-art" aria-hidden="true">
+            <div class="art-window"><i></i><b></b></div>
+            <div class="art-moon"></div>
+            <div class="art-roomline"></div>
+            <div class="art-door"><span id="art-door-number">14-A</span><i></i></div>
+            <div class="art-chair"></div>
+            <div class="art-lamp"><i></i></div>
+            <div class="art-shadow" id="art-shadow"></div>
+            <div class="art-vignette"></div>
+          </div>
+          <div class="scene-heading">
+            <div><p class="eyebrow" id="location-type">THE RESIDENTIAL WING</p><h2 id="location-name">Apartment 14-A</h2></div>
+            <span class="time-label" id="time-label">11:47 PM</span>
+          </div>
+          <p class="scene-description" id="scene-description"></p>
+          <div class="scene-divider"></div>
+          <p class="focus-label">WHAT WILL YOU DO?</p>
+          <div class="actions" id="actions" aria-live="polite"></div>
+          <div class="navigation" id="navigation"></div>
+        </section>
+
+        <section class="story-panel" aria-live="polite">
+          <div class="panel-title"><span class="small-icon">▤</span><span>BUILDING RECORD</span><span class="line"></span><button id="clear-record" type="button">CLEAR</button></div>
+          <div class="story-log" id="story-log"><p class="log-entry"><time>11:47</time><span>The key is warm in your palm. The apartment door closes behind you.</span></p></div>
+        </section>
       </div>
 
-      <aside>
-        <div class="status-row"><span>Resident distance</span><b id="distance">8 floors</b></div>
-        <div class="bar"><i id="distance-bar"></i></div>
-        <article id="rule-card">
-          <p class="eyebrow">Apartment rule</p>
-          <h2 id="rule-title">Never look through the peephole</h2>
-          <p id="rule-text">The door may remember your eye.</p>
-        </article>
+      <aside class="sidebar">
+        <section class="side-card rule-card">
+          <div class="panel-title"><span class="small-icon">✳</span><span>TONIGHT'S RULE</span><span class="rule-status" id="rule-status">UNREAD</span></div>
+          <h3 id="rule-title">Never look through the peephole.</h3>
+          <p id="rule-description">The door may remember your eye.</p>
+          <div class="rule-progress"><span id="rule-progress-fill"></span></div>
+          <p class="rule-hint" id="rule-hint">Read your notebook. Find the pattern.</p>
+        </section>
+
+        <section class="side-card resident-card">
+          <div class="panel-title"><span class="small-icon">◉</span><span>THE OTHER TENANT</span></div>
+          <div class="resident-reading"><strong id="resident-distance">8</strong><span>floors away</span></div>
+          <div class="resident-track"><span id="resident-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p id="resident-note">Somewhere above you, a door clicks shut.</p>
+        </section>
+
+        <section class="side-card notebook-card">
+          <div class="panel-title"><span class="small-icon">▧</span><span>YOUR NOTEBOOK</span><span class="line"></span></div>
+          <div class="evidence-list" id="evidence-list"></div>
+          <div class="notebook-entry" id="notebook-entry">“I should write down the rules before I forget them.”</div>
+        </section>
+
+        <section class="side-card help-card">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <p>Explore the building. Learn tonight's rule and obey it. Gather the things you remember. The elevator has a floor that isn't on the panel.</p>
+          <button type="button" class="text-button" id="restart-button">START A NEW GAME <span>↗</span></button>
+        </section>
       </aside>
     </section>
-
-    <section class="bottom">
-      <article>
-        <p class="eyebrow">Notebook</p>
-        <div id="notebook">
-          <p>You moved into 14-A.</p>
-        </div>
-      </article>
-      <article>
-        <p class="eyebrow">Elevator</p>
-        <div id="elevator" class="elevator">
-          <button data-floor="0">B</button>
-          <button data-floor="1">3</button>
-          <button data-floor="2">7</button>
-          <button data-floor="3">14</button>
-          <button data-floor="4">?</button>
-        </div>
-      </article>
-    </section>
+    <footer><span>THE BUILDING KEEPS ITS OWN HOURS</span><span>NO ONE MOVES OUT</span></footer>
   </main>
 
-  <dialog id="ending">
-    <p class="eyebrow">Building record</p>
-    <h2 id="ending-title"></h2>
-    <p id="ending-text"></p>
-    <button id="restart" type="button">Wake again</button>
+  <dialog id="modal" class="modal">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" id="modal-eyebrow">A MEMORY RETURNS</p>
+    <h2 id="modal-title"></h2>
+    <p id="modal-copy"></p>
+    <div id="modal-actions" class="modal-actions"></div>
   </dialog>
-
   <script src="game.js"></script>
 </body>
 </html>
