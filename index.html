@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Last Tenant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-live="polite">
+    <header>
+      <div>
+        <p class="eyebrow">Apartment <span id="apartment">14-A</span></p>
+        <h1>The Last Tenant</h1>
+      </div>
+      <button id="sleep-button" type="button">Sleep</button>
+    </header>
+
+    <section id="scene" class="scene">
+      <div id="environment" class="environment">
+        <div id="window" class="window"><span></span></div>
+        <div id="door" class="door" role="button" tabindex="0"><small>HALLWAY</small></div>
+        <div id="phone" class="phone" role="button" tabindex="0" aria-label="Answer phone"><span></span></div>
+        <div id="chair" class="chair"></div>
+        <div id="peephole" class="peephole" role="button" tabindex="0" aria-label="Look through peephole"></div>
+        <div id="food" class="food" role="button" tabindex="0" aria-label="Place food outside door"></div>
+        <div id="light-switch" class="switch" role="button" tabindex="0" aria-label="Toggle lights"></div>
+      </div>
+
+      <aside>
+        <div class="status-row"><span>Resident distance</span><b id="distance">8 floors</b></div>
+        <div class="bar"><i id="distance-bar"></i></div>
+        <article id="rule-card">
+          <p class="eyebrow">Apartment rule</p>
+          <h2 id="rule-title">Never look through the peephole</h2>
+          <p id="rule-text">The door may remember your eye.</p>
+        </article>
+      </aside>
+    </section>
+
+    <section class="bottom">
+      <article>
+        <p class="eyebrow">Notebook</p>
+        <div id="notebook">
+          <p>You moved into 14-A.</p>
+        </div>
+      </article>
+      <article>
+        <p class="eyebrow">Elevator</p>
+        <div id="elevator" class="elevator">
+          <button data-floor="0">B</button>
+          <button data-floor="1">3</button>
+          <button data-floor="2">7</button>
+          <button data-floor="3">14</button>
+          <button data-floor="4">?</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="ending">
+    <p class="eyebrow">Building record</p>
+    <h2 id="ending-title"></h2>
+    <p id="ending-text"></p>
+    <button id="restart" type="button">Wake again</button>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
