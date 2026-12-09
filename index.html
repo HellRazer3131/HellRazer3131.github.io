@@ -1,97 +1,226 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0b">
-  <meta name="description" content="A quiet apartment horror game about rules, missing memories, and the tenant coming closer.">
-  <title>The Last Tenant — A Quiet Horror Game</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="wordmark" href="#" aria-label="The Last Tenant home"><span class="mark">⌂</span> NIGHT REGISTER</a>
-      <div class="top-meta"><span id="night-label">NIGHT 01</span><span class="meta-divider"></span><span id="save-status">AUTOSAVED</span></div>
-      <button class="quiet-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound">SOUND OFF</button>
-    </header>
+* {
+  box-sizing: border-box;
+}
 
-    <section class="game-layout" aria-label="The Last Tenant game">
-      <div class="main-column">
-        <section class="title-row">
-          <div><p class="eyebrow">A small apartment horror game</p><h1>The Last <em>Tenant</em></h1></div>
-          <div class="apartment-stamp"><span>YOUR ROOM</span><strong id="apartment-number">14-A</strong></div>
-        </section>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(215, 255, 67, 0.08), transparent 24rem),
+    var(--bg);
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+}
 
-        <section class="scene-card" id="scene-card">
-          <div class="scene-art" id="scene-art" aria-hidden="true">
-            <div class="art-window"><i></i><b></b></div>
-            <div class="art-moon"></div>
-            <div class="art-roomline"></div>
-            <div class="art-door"><span id="art-door-number">14-A</span><i></i></div>
-            <div class="art-chair"></div>
-            <div class="art-lamp"><i></i></div>
-            <div class="art-shadow" id="art-shadow"></div>
-            <div class="art-vignette"></div>
-          </div>
-          <div class="scene-heading">
-            <div><p class="eyebrow" id="location-type">THE RESIDENTIAL WING</p><h2 id="location-name">Apartment 14-A</h2></div>
-            <span class="time-label" id="time-label">11:47 PM</span>
-          </div>
-          <p class="scene-description" id="scene-description"></p>
-          <div class="scene-divider"></div>
-          <p class="focus-label">WHAT WILL YOU DO?</p>
-          <div class="actions" id="actions" aria-live="polite"></div>
-          <div class="navigation" id="navigation"></div>
-        </section>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-        <section class="story-panel" aria-live="polite">
-          <div class="panel-title"><span class="small-icon">▤</span><span>BUILDING RECORD</span><span class="line"></span><button id="clear-record" type="button">CLEAR</button></div>
-          <div class="story-log" id="story-log"><p class="log-entry"><time>11:47</time><span>The key is warm in your palm. The apartment door closes behind you.</span></p></div>
-        </section>
-      </div>
+.shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
 
-      <aside class="sidebar">
-        <section class="side-card rule-card">
-          <div class="panel-title"><span class="small-icon">✳</span><span>TONIGHT'S RULE</span><span class="rule-status" id="rule-status">UNREAD</span></div>
-          <h3 id="rule-title">Never look through the peephole.</h3>
-          <p id="rule-description">The door may remember your eye.</p>
-          <div class="rule-progress"><span id="rule-progress-fill"></span></div>
-          <p class="rule-hint" id="rule-hint">Read your notebook. Find the pattern.</p>
-        </section>
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+  border-bottom: 1px solid var(--line);
+}
 
-        <section class="side-card resident-card">
-          <div class="panel-title"><span class="small-icon">◉</span><span>THE OTHER TENANT</span></div>
-          <div class="resident-reading"><strong id="resident-distance">8</strong><span>floors away</span></div>
-          <div class="resident-track"><span id="resident-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p id="resident-note">Somewhere above you, a door clicks shut.</p>
-        </section>
+.brand,
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
 
-        <section class="side-card notebook-card">
-          <div class="panel-title"><span class="small-icon">▧</span><span>YOUR NOTEBOOK</span><span class="line"></span></div>
-          <div class="evidence-list" id="evidence-list"></div>
-          <div class="notebook-entry" id="notebook-entry">“I should write down the rules before I forget them.”</div>
-        </section>
+.brand {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
 
-        <section class="side-card help-card">
-          <p class="eyebrow">HOW TO PLAY</p>
-          <p>Explore the building. Learn tonight's rule and obey it. Gather the things you remember. The elevator has a floor that isn't on the panel.</p>
-          <button type="button" class="text-button" id="restart-button">START A NEW GAME <span>↗</span></button>
-        </section>
-      </aside>
-    </section>
-    <footer><span>THE BUILDING KEEPS ITS OWN HOURS</span><span>NO ONE MOVES OUT</span></footer>
-  </main>
+nav {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 
-  <dialog id="modal" class="modal">
-    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
-    <p class="eyebrow" id="modal-eyebrow">A MEMORY RETURNS</p>
-    <h2 id="modal-title"></h2>
-    <p id="modal-copy"></p>
-    <div id="modal-actions" class="modal-actions"></div>
-  </dialog>
-  <script src="game.js"></script>
-  <script src="jumpscare.js"></script>
-</body>
-</html>
+nav a {
+  transition: color 150ms ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: end;
+  min-height: calc(100vh - 168px);
+  padding: 64px 0 80px;
+  gap: 48px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+h1 {
+  max-width: 820px;
+  margin: 0;
+  font-size: clamp(3.6rem, 9vw, 7.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.07em;
+}
+
+h1 span {
+  color: var(--muted);
+}
+
+.intro {
+  max-width: 620px;
+  margin: 32px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.75;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: 150ms ease;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button:not(.primary):hover {
+  border-color: var(--muted);
+  transform: translateY(-2px);
+}
+
+.status-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(18, 20, 25, 0.82);
+  padding: 22px;
+}
+
+.status-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(215, 255, 67, 0.7);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  height: 80px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 820px) {
+  .shell {
+    width: min(100% - 32px, 1120px);
+  }
+
+  nav {
+    display: none;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .status-card {
+    max-width: 420px;
+  }
+
+  footer {
+    height: 72px;
+  }
+
+  footer span:last-child {
+    display: none;
+  }
+}
+
+<main>
+  <section id="about">
+    <p class="eyebrow">Personal homepage</p>
+    <h1>Hello, I’m <span>HellRazer3131.</span></h1>
+    <p class="intro">
+      I build things for the web and explore ideas at the intersection of code, design, and interactive experiences.
+    </p>
+    <div class="links" id="work">
+      <a class="button primary" href="https://github.com/HellRazer3131" target="_blank" rel="noreferrer">
+        View GitHub ↗
+      </a>
+      <a class="button" href="mailto:hello@example.com" id="contact">
+        Get in touch
+      </a>
+    </div>
+  </section>
+
+  <aside class="status-card" aria-label="Current status">
+    <div class="status-line">
+      <span class="status-dot"></span>
+      Available for ideas
+    </div>
+    <p>Currently working on new projects and always interested in creative collaborations.</p>
+  </aside>
+</main>
+
+<footer>
+  <span>© 2026 HellRazer3131</span>
+  <span>Built on GitHub Pages</span>
+</footer>
