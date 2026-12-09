@@ -1,0 +1,41 @@
+:root {
+  --ink: #d8d1bd; --muted: #918b7a; --wall: #171916; --red: #7f2525;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #0b0c0b; color: var(--ink); font-family: Georgia, serif; }
+button { font: inherit; }
+#game { max-width: 1100px; margin: auto; padding: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #34362f; margin-bottom: 18px; }
+h1 { font-size: clamp(32px, 6vw, 64px); margin: 0 0 14px; font-weight: 400; letter-spacing: -.04em; }
+.eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; }
+header button, dialog button { border: 1px solid #777160; background: transparent; color: var(--ink); padding: 12px 18px; cursor: pointer; }
+header button:hover, dialog button:hover { background: var(--ink); color: #111; }
+.scene { display: grid; grid-template-columns: 3fr 1fr; gap: 18px; }
+.environment { position: relative; height: 430px; overflow: hidden; background: linear-gradient(90deg, #1d201c 0 18%, #10110f 18% 82%, #1d201c 82%); border: 1px solid #34362f; transition: filter .4s, transform .4s; }
+.environment.dark { filter: brightness(.22); }
+.window { position: absolute; left: 12%; top: 14%; width: 22%; height: 34%; border: 8px solid #292d28; background: linear-gradient(160deg,#5f6868,#171918 60%,#080909); }
+.window span { position: absolute; width: 1px; height: 100%; left: 50%; background: #292d28; }
+.door { position: absolute; right: 12%; bottom: 0; width: 19%; height: 68%; border: 8px solid #252720; background: #10110f; text-align: center; cursor: pointer; }
+.door small { position: absolute; bottom: 12px; left: 0; right: 0; color: #777160; }
+.phone { position: absolute; left: 39%; top: 42%; width: 44px; height: 22px; background: #0a0a09; border: 1px solid #777160; border-radius: 3px; cursor: pointer; }
+.phone span { position: absolute; left: 6px; right: 6px; top: -9px; height: 8px; border: 2px solid #777160; border-radius: 10px 10px 0 0; }
+.chair { position: absolute; left: 31%; bottom: 12%; width: 90px; height: 90px; border: 10px solid #2a2b25; border-bottom-width: 24px; transform: rotate(-3deg); }
+.peephole, .switch, .food { position: absolute; cursor: pointer; }
+.peephole { right: 17.9%; top: 41%; width: 12px; height: 12px; border-radius: 50%; background: #777; }
+.switch { left: 7%; top: 49%; width: 10px; height: 18px; background: #aaa; }
+.food { right: 4%; bottom: 8%; width: 40px; height: 10px; border-radius: 50%; border: 1px solid #777160; }
+aside { border: 1px solid #34362f; padding: 18px; }
+.status-row { display: flex; justify-content: space-between; color: var(--muted); }
+.status-row b { color: var(--ink); }
+.bar { height: 3px; background: #34362f; margin: 10px 0 32px; }
+.bar i { display: block; height: 100%; width: 75%; background: var(--red); transition: width .4s; }
+#rule-card { border-top: 1px solid #34362f; padding-top: 18px; }
+#rule-card h2 { font-size: 24px; line-height: 1.15; font-weight: 400; }
+.bottom { display: grid; grid-template-columns: 3fr 1fr; gap: 18px; margin-top: 18px; }
+.bottom article { min-height: 150px; border: 1px solid #34362f; padding: 14px 18px; }
+#notebook { height: 100px; overflow: auto; font-size: 14px; line-height: 1.45; }
+.elevator { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.elevator button { aspect-ratio: 1; background: #141512; border: 1px solid #777160; color: var(--ink); cursor: pointer; }
+dialog { max-width: 500px; background: #11120f; color: var(--ink); border: 1px solid #777160; padding: 28px; }
+dialog::backdrop { background: rgba(0,0,0,.85); }
+@media (max-width: 700px) { .scene, .bottom { grid-template-columns: 1fr; } .environment { height: 330px; } aside { min-height: 180px; } }
