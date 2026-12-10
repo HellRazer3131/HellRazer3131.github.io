@@ -16,7 +16,10 @@
     <header class="topbar">
       <a class="wordmark" href="index.html"><span aria-hidden="true">⌂</span> HELLRAZER3131 / GAMES</a>
       <div class="top-meta"><span id="chapter-label">ARRIVAL</span><span class="divider"></span><span id="save-status">AUTOSAVED</span></div>
-      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+      <div>
+        <button class="quiet-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound">SOUND OFF</button>
+        <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+      </div>
     </header>
 
     <section class="game-layout" aria-label="The House That Remembers">
@@ -61,7 +64,7 @@
           <p class="notebook-entry" id="notebook-entry">“I came here to sort out the estate. I don't remember this hallway.”</p>
           <div class="choice-tally"><span>KEPT <b id="kept-count">0</b></span><span>BURIED <b id="buried-count">0</b></span></div>
         </section>
-        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Choose whether to investigate or suppress each memory. The house will change around your choices. Notice what appears in the photograph.</p><a class="back-link" href="index.html">← ALL GAMES</a></section>
+        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Choose whether to investigate or suppress each memory. The house will change around your choices. Notice what appears—and what remains missing.</p></section>
       </aside>
     </section>
     <footer><span>THE HOUSE KNOWS THE WAY BACK</span><span>YOU WERE HERE BEFORE</span></footer>
@@ -73,5 +76,6 @@
     <div class="modal-actions" id="ending-actions"></div>
   </dialog>
   <script src="house-game.js"></script>
+  <script src="sound.js"></script>
 </body>
 </html>
