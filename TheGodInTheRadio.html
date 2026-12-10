@@ -17,7 +17,10 @@
     <header class="topbar">
       <a class="wordmark" href="index.html"><span aria-hidden="true">◉</span> HELLRAZER3131 / GAMES</a>
       <div class="top-meta"><span id="day-label">NIGHT 01</span><span class="divider"></span><span id="save-status" aria-live="polite">SIGNAL LOG READY</span></div>
-      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+      <div class="topbar-actions">
+        <button class="quiet-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound">SOUND OFF</button>
+        <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+      </div>
     </header>
 
     <section class="title-row">
@@ -36,7 +39,7 @@
             <p class="tuning-help" id="tuning-help">Move the dial and listen for the station hiding between the usual broadcasts.</p>
             <button class="tune-button" id="listen-button" type="button">◉ &nbsp; LISTEN</button>
           </div>
-          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </section>
 
         <section class="broadcast-card" aria-live="polite" aria-atomic="true">
@@ -56,7 +59,7 @@
       <aside class="sidebar">
         <section class="side-card town-card">
           <div class="panel-title"><span>GREYHAVEN, MAINE</span><span class="town-status" id="town-status">ASLEEP</span></div>
-          <div class="town-graphic" aria-hidden="true"><span class="moon"></span><span class="tower"></span><i class="house h1"></i><i class="house h2"></i><i class="house h3"></i><i class="house h4"></i><i class="house h5"></i><i class="window w1"></i><i class="window w2"></i><i class="window w3"></i></div>
+          <div class="town-graphic" aria-hidden="true"><span class="moon"></span><span class="tower"></span><i class="house h1"></i><i class="house h2"></i><i class="house h3"></i><i class="house h4"></i></div>
           <p class="side-copy" id="town-note">A few hundred people between the pines and the sea. No one else has heard the broadcast. Not yet.</p>
         </section>
         <section class="side-card signal-card">
@@ -70,7 +73,7 @@
           <div class="panel-title"><span>WHAT YOU KNOW</span><span class="count" id="clue-count">00 / 05</span></div>
           <ul class="clue-list" id="clue-list"><li class="empty-clue">The notebook is empty.</li></ul>
         </section>
-        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Tune the dial until the signal clears. Listen closely, then decide whether to trust the voice. Your choices change what Greyhaven is ready for.</p></section>
+        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Tune the dial until the signal clears. Listen closely, then decide whether to trust the voice. Your choices change what Greyhaven becomes.</p></section>
       </aside>
     </section>
     <footer><span>DON'T ANSWER IF IT SAYS YOUR NAME</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
@@ -80,5 +83,6 @@
     <p class="eyebrow" id="ending-eyebrow">THE LAST TRANSMISSION</p><h2 id="ending-title"></h2><p id="ending-copy"></p>
     <div class="modal-actions"><button class="choice-button" id="ending-restart" type="button">LISTEN AGAIN <span aria-hidden="true">↗</span></button></div>
   </dialog>
+  <script src="sound.js"></script>
 </body>
 </html>
