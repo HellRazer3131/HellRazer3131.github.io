@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Tune into an impossible signal in The God in the Radio, a playable small-town horror story.">
+  <title>The God in the Radio — A Signal Horror Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="radio-game.css">
+  <script src="radio-game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html"><span aria-hidden="true">◉</span> HELLRAZER3131 / GAMES</a>
+      <div class="top-meta"><span id="day-label">NIGHT 01</span><span class="divider"></span><span id="save-status" aria-live="polite">SIGNAL LOG READY</span></div>
+      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+    </header>
+
+    <section class="title-row">
+      <div><p class="eyebrow">A signal from somewhere it shouldn't be</p><h1>The God <em>in the Radio</em></h1></div>
+      <div class="radio-stamp"><span>UNKNOWN STATION</span><strong>?</strong></div>
+    </section>
+
+    <section class="game-layout" aria-label="The God in the Radio game">
+      <div class="main-column">
+        <section class="radio-card" aria-labelledby="radio-title">
+          <div class="radio-topline"><span>GREYHAVEN COMMUNITY RADIO</span><span id="signal-status">NO CARRIER</span></div>
+          <div class="dial-wrap">
+            <div class="dial" aria-hidden="true"><div class="dial-needle" id="dial-needle"></div><span class="dial-number dial-left">87.5</span><span class="dial-number dial-mid">98.0</span><span class="dial-number dial-right">108.0</span></div>
+            <label class="frequency-label" for="frequency">TUNING FREQUENCY <output id="frequency-output" for="frequency">98.0</output> <span>FM</span></label>
+            <input id="frequency" type="range" min="87.5" max="108" step="0.1" value="98.0" aria-describedby="tuning-help">
+            <p class="tuning-help" id="tuning-help">Move the dial and listen for the station hiding between the usual broadcasts.</p>
+            <button class="tune-button" id="listen-button" type="button">◉ &nbsp; LISTEN</button>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+
+        <section class="broadcast-card" aria-live="polite" aria-atomic="true">
+          <div class="panel-title"><span>INCOMING TRANSMISSION</span><span class="line"></span><span class="broadcast-time" id="broadcast-time">--:--</span></div>
+          <p class="broadcast-tag" id="broadcast-tag">STATIC / UNLOCK THE SIGNAL</p>
+          <h2 id="broadcast-title">The air is holding its breath.</h2>
+          <p class="broadcast-copy" id="broadcast-copy">The old radio in the town's emergency room has been silent for years. Tonight, a voice slips through the static. Find its frequency.</p>
+          <div class="choices" id="choices"><button class="choice-button" id="start-button" type="button">POWER ON THE RECEIVER <span aria-hidden="true">↗</span></button></div>
+        </section>
+
+        <section class="record-card">
+          <div class="panel-title"><span>RECEIVER LOG</span><span class="line"></span><button class="text-button" id="clear-log" type="button">CLEAR</button></div>
+          <ol class="story-log" id="story-log" aria-live="polite"><li><time>00:00</time><span>Rain on the roof. Nothing on the dial.</span></li></ol>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="side-card town-card">
+          <div class="panel-title"><span>GREYHAVEN, MAINE</span><span class="town-status" id="town-status">ASLEEP</span></div>
+          <div class="town-graphic" aria-hidden="true"><span class="moon"></span><span class="tower"></span><i class="house h1"></i><i class="house h2"></i><i class="house h3"></i><i class="house h4"></i><i class="house h5"></i><i class="window w1"></i><i class="window w2"></i><i class="window w3"></i></div>
+          <p class="side-copy" id="town-note">A few hundred people between the pines and the sea. No one else has heard the broadcast. Not yet.</p>
+        </section>
+        <section class="side-card signal-card">
+          <div class="panel-title"><span>THE SIGNAL</span><span class="signal-mark">●</span></div>
+          <div class="signal-reading"><strong id="signal-frequency">—.—</strong><span>MHz</span></div>
+          <p class="side-copy" id="signal-note">A frequency without a license. It only appears after midnight.</p>
+          <div class="signal-track"><span id="signal-progress"></span></div>
+          <p class="signal-caption" id="signal-caption">SIGNAL STRENGTH: 0%</p>
+        </section>
+        <section class="side-card notebook-card">
+          <div class="panel-title"><span>WHAT YOU KNOW</span><span class="count" id="clue-count">00 / 05</span></div>
+          <ul class="clue-list" id="clue-list"><li class="empty-clue">The notebook is empty.</li></ul>
+        </section>
+        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Tune the dial until the signal clears. Listen closely, then decide whether to trust the voice. Your choices change what Greyhaven is ready for.</p></section>
+      </aside>
+    </section>
+    <footer><span>DON'T ANSWER IF IT SAYS YOUR NAME</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
+  </main>
+  <dialog class="ending-modal" id="ending-modal" aria-labelledby="ending-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close ending">×</button>
+    <p class="eyebrow" id="ending-eyebrow">THE LAST TRANSMISSION</p><h2 id="ending-title"></h2><p id="ending-copy"></p>
+    <div class="modal-actions"><button class="choice-button" id="ending-restart" type="button">LISTEN AGAIN <span aria-hidden="true">↗</span></button></div>
+  </dialog>
+</body>
+</html>
