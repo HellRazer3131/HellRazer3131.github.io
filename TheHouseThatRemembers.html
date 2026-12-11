@@ -70,6 +70,20 @@
     <footer><span>THE HOUSE KNOWS THE WAY BACK</span><span>YOU WERE HERE BEFORE</span></footer>
   </main>
 
+  <dialog id="start-screen" class="house-start-screen" aria-labelledby="start-title">
+    <div class="start-house" aria-hidden="true"><span class="start-window"></span><span class="start-door"></span><span class="start-light"></span></div>
+    <div class="start-content">
+      <p class="eyebrow">INHERITED / NO. 19</p>
+      <h1 id="start-title">The House <em>That Remembers</em></h1>
+      <p class="start-copy">You came back to settle an estate. The house remembers what you came here to forget.</p>
+      <div class="start-rule"></div>
+      <p class="start-instruction"><span>01</span> Explore the rooms. Notice what has changed.</p>
+      <p class="start-instruction"><span>02</span> Choose what to remember—and what to bury.</p>
+      <button class="start-button" id="begin-game" type="button">ENTER THE HOUSE <span aria-hidden="true">↗</span></button>
+      <p class="start-warning">YOU WERE HERE BEFORE</p>
+    </div>
+  </dialog>
+
   <dialog id="ending-modal" class="ending-modal" aria-labelledby="ending-title">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close ending">×</button>
     <p class="eyebrow" id="ending-eyebrow">THE LAST ROOM</p><h2 id="ending-title"></h2><p id="ending-copy"></p>

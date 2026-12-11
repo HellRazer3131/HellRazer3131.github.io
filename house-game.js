@@ -10,10 +10,10 @@
     nursery: { name: 'The Room at the End', type: 'UPSTAIRS / NOT ON THE PLAN', desc: 'A narrow door has appeared where the wall used to be. Behind it, the smallest room in the house. The photograph on the dresser is no longer blurred.', options: ['You see your sibling’s face—and your own, older now.', 'The door closes by itself. You let it.'], next: ['attic', 'cellar'] },
     cellar: { name: 'The Cellar Stairs', type: 'BELOW THE HOUSE / THE NIGHT OF THE STORM', desc: 'Water marks stripe the stone wall. At the bottom, a red raincoat hangs from a nail. The house gives a long, wooden shudder. It is almost ready to show you.', options: ['The storm returns. You hear a child calling from the dark.', 'You turn away. The house keeps the door open for you.'], next: ['kitchen', 'nursery'] }
   };
-  const initial = () => ({ room: 'hall', investigated: [], suppressed: [], log: [], ended: false, lastChoice: '' });
+  const initial = () => ({ room: 'hall', investigated: [], suppressed: [], log: [], ended: false, lastChoice: '', started: false });
   let state = load();
   const $ = id => document.getElementById(id);
-  const ui = { chapter: $('chapter-label'), save: $('save-status'), roomType: $('room-type'), roomName: $('room-name'), desc: $('scene-description'), time: $('time-label'), choices: $('memory-choice'), nav: $('navigation'), log: $('story-log'), count: $('memory-count'), fill: $('memory-fill'), status: $('memory-status'), photoStatus: $('photo-status'), photoFrame: $('photo-frame'), photoNote: $('photo-note'), notebook: $('notebook-entry'), kept: $('kept-count'), buried: $('buried-count'), modal: $('ending-modal') };
+  const ui = { chapter: $('chapter-label'), save: $('save-status'), roomType: $('room-type'), roomName: $('room-name'), desc: $('scene-description'), time: $('time-label'), choices: $('memory-choice'), nav: $('navigation'), log: $('story-log'), count: $('memory-count'), fill: $('memory-fill'), status: $('memory-status'), photoStatus: $('photo-status'), photoFrame: $('photo-frame'), photoNote: $('photo-note'), notebook: $('notebook-entry'), kept: $('kept-count'), buried: $('buried-count'), modal: $('ending-modal'), start: $('start-screen') };
 
   function load() {
     try { const saved = JSON.parse(localStorage.getItem(KEY)); return saved && saved.version === 1 ? { ...initial(), ...saved.state } : initial(); }
@@ -119,11 +119,15 @@
     const actions = $('ending-actions'); actions.replaceChildren();
     const again = document.createElement('button'); again.textContent = 'PLAY AGAIN'; again.addEventListener('click', restart); actions.append(again); ui.modal.showModal(); render();
   }
-  function restart() { localStorage.removeItem(KEY); state = initial(); if (ui.modal.open) ui.modal.close(); render(); save(); }
+  function beginGame() { state.started = true; save(); ui.start.close(); }
+  function restart() { localStorage.removeItem(KEY); state = initial(); if (ui.modal.open) ui.modal.close(); render(); save(); ui.start.showModal(); }
   $('restart-button').addEventListener('click', () => { if (window.confirm('Start over and erase this house’s memory?')) restart(); });
+  $('begin-game').addEventListener('click', beginGame);
+  ui.start.addEventListener('cancel', event => event.preventDefault());
   $('clear-record').addEventListener('click', () => { state.log = []; renderLog(); save(); });
   $('modal-close').addEventListener('click', () => { if (!state.ended) ui.modal.close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && ui.modal.open && !state.ended) ui.modal.close(); });
   if (!state.log.length) state.log.push({ text: 'The key turns. The house opens the door before you touch it.', kind: '' });
   render(); save();
+  if (!state.started && state.room === 'hall' && !state.investigated.length && !state.suppressed.length && !state.ended) ui.start.showModal();
 })();
