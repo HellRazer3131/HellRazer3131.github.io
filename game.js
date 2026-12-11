@@ -19,7 +19,7 @@
     original: { name: 'Apartment 14-A (again)', type: 'A FLOOR THAT WASN’T THERE', desc: 'The door opens on a copy of your apartment, but the furniture is arranged for someone smaller. A family photograph rests face down on the table.', exits: ['elevator'], art: 'original' }
   };
 
-  const initial = () => ({ night: 1, room: 'apartment', distance: 8, memory: 0, evidence: { ledger: false, photograph: false, key: false }, ruleDone: false, ruleViolated: false, actionFlags: {}, log: [], notebook: '“I should write down the rules before I forget them.”', won: false, sound: false });
+  const initial = () => ({ night: 1, room: 'apartment', distance: 8, memory: 0, evidence: { ledger: false, photograph: false, key: false }, ruleDone: false, ruleViolated: false, actionFlags: {}, log: [], notebook: '“I should write down the rules before I forget them.”', won: false });
   let state = load();
   const $ = id => document.getElementById(id);
   const ui = { night: $('night-label'), apartment: $('apartment-number'), doorNumber: $('art-door-number'), locType: $('location-type'), locName: $('location-name'), desc: $('scene-description'), time: $('time-label'), actions: $('actions'), nav: $('navigation'), ruleTitle: $('rule-title'), ruleDesc: $('rule-description'), ruleStatus: $('rule-status'), ruleHint: $('rule-hint'), ruleFill: $('rule-progress-fill'), distance: $('resident-distance'), residentFill: $('resident-fill'), residentNote: $('resident-note'), evidence: $('evidence-list'), notebook: $('notebook-entry'), log: $('story-log'), shadow: $('art-shadow'), scene: $('scene-card'), modal: $('modal') };
@@ -263,10 +263,6 @@
   $('modal-close').addEventListener('click', closeModal);
   $('clear-record').addEventListener('click', () => { state.log = []; renderLog(); save(); });
   $('restart-button').addEventListener('click', () => showModal('START OVER?', 'Forget what you learned?', 'Your current progress will be erased.', [{ label: 'KEEP PLAYING', action: closeModal }, { label: 'ERASE SAVE', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]));
-  $('sound-toggle').addEventListener('click', event => {
-    state.sound = !state.sound; event.currentTarget.textContent = state.sound ? 'SOUND ON' : 'SOUND OFF'; event.currentTarget.setAttribute('aria-pressed', String(state.sound));
-    if (state.sound) log('The building hums beneath the floorboards. (Ambient sound is not yet available.)'); save();
-  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && ui.modal.open) closeModal();
   });
