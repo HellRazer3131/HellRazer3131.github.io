@@ -19,14 +19,24 @@
     original: { name: 'Apartment 14-A (again)', type: 'A FLOOR THAT WASN’T THERE', desc: 'The door opens on a copy of your apartment, but the furniture is arranged for someone smaller. A family photograph rests face down on the table.', exits: ['elevator'], art: 'original' }
   };
 
-  const initial = () => ({ night: 1, room: 'apartment', distance: 8, memory: 0, evidence: { ledger: false, photograph: false, key: false }, ruleDone: false, ruleViolated: false, actionFlags: {}, log: [], notebook: '“I should write down the rules before I forget them.”', won: false });
+  const initial = () => ({ night: 1, room: 'apartment', distance: 8, memory: 0, evidence: { ledger: false, photograph: false, key: false }, ruleDone: false, ruleViolated: false, actionFlags: {}, log: [], notebook: '“I should write down the rules before I forget them.”', won: false, started: false });
   let state = load();
   const $ = id => document.getElementById(id);
-  const ui = { night: $('night-label'), apartment: $('apartment-number'), doorNumber: $('art-door-number'), locType: $('location-type'), locName: $('location-name'), desc: $('scene-description'), time: $('time-label'), actions: $('actions'), nav: $('navigation'), ruleTitle: $('rule-title'), ruleDesc: $('rule-description'), ruleStatus: $('rule-status'), ruleHint: $('rule-hint'), ruleFill: $('rule-progress-fill'), distance: $('resident-distance'), residentFill: $('resident-fill'), residentNote: $('resident-note'), evidence: $('evidence-list'), notebook: $('notebook-entry'), log: $('story-log'), shadow: $('art-shadow'), scene: $('scene-card'), modal: $('modal') };
+  const ui = { night: $('night-label'), apartment: $('apartment-number'), doorNumber: $('art-door-number'), locType: $('location-type'), locName: $('location-name'), desc: $('scene-description'), time: $('time-label'), actions: $('actions'), nav: $('navigation'), ruleTitle: $('rule-title'), ruleDesc: $('rule-description'), ruleStatus: $('rule-status'), ruleHint: $('rule-hint'), ruleFill: $('rule-progress-fill'), distance: $('resident-distance'), residentFill: $('resident-fill'), residentNote: $('resident-note'), evidence: $('evidence-list'), notebook: $('notebook-entry'), log: $('story-log'), shadow: $('art-shadow'), scene: $('scene-card'), modal: $('modal'), start: $('tenant-start-screen') };
 
   function load() {
-    try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY)); return saved && saved.version === 2 ? { ...initial(), ...saved.state } : initial(); }
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (saved && saved.version === 2) {
+        const restored = { ...initial(), ...saved.state };
+        if (restored.started === undefined) {
+          restored.started = restored.night > 1 || restored.memory > 0 || restored.won || restored.room !== 'apartment' || restored.ruleDone || restored.ruleViolated || Object.keys(restored.actionFlags || {}).length > 0 || Object.values(restored.evidence || {}).some(Boolean);
+        }
+        return restored;
+      }
+    }
     catch (_) { return initial(); }
+    return initial();
   }
   function save() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 2, state })); $('save-status').textContent = 'AUTOSAVED'; }
@@ -259,8 +269,15 @@
     const copy = callSibling ? 'You call your sibling’s name into the dark. A small hand finds yours. Behind you, the building shuts every door at once. Neither of you looks back.' : 'You step out into the morning. The building is still standing, but every window is dark. You remember nineteen years, and finally remember how to leave.';
     showModal(callSibling ? 'A VOICE IN THE DARK' : 'ENDING: THE TENANT LEAVES', title, copy, [{ label: 'PLAY AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]);
   }
+  function beginTenant() {
+    state.started = true;
+    save();
+    if (ui.start.open) ui.start.close();
+  }
 
   $('modal-close').addEventListener('click', closeModal);
+  $('begin-tenant').addEventListener('click', beginTenant);
+  ui.start.addEventListener('cancel', event => event.preventDefault());
   $('clear-record').addEventListener('click', () => { state.log = []; renderLog(); save(); });
   $('restart-button').addEventListener('click', () => showModal('START OVER?', 'Forget what you learned?', 'Your current progress will be erased.', [{ label: 'KEEP PLAYING', action: closeModal }, { label: 'ERASE SAVE', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]));
   document.addEventListener('keydown', event => {
@@ -269,4 +286,5 @@
 
   if (!state.log.length) state.log.push({ text: 'The key is warm in your palm. The apartment door closes behind you.', kind: '', stamp: '11:47' });
   render(); save();
+  if (!state.started) ui.start.showModal();
 })();
