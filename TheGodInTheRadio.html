@@ -78,6 +78,20 @@
     </section>
     <footer><span>DON'T ANSWER IF IT SAYS YOUR NAME</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
   </main>
+  <dialog class="start-screen" id="start-screen" aria-labelledby="start-title">
+    <div class="start-noise" aria-hidden="true"></div>
+    <div class="start-content">
+      <p class="eyebrow">GREYHAVEN COMMUNITY RADIO PRESENTS</p>
+      <div class="start-frequency" aria-hidden="true">106.1</div>
+      <h1 id="start-title">The God <em>in the Radio</em></h1>
+      <p class="start-copy">A voice has appeared on an old emergency receiver. It knows the future, and it knows you.</p>
+      <div class="start-rule"></div>
+      <p class="start-instructions"><span>01</span> Tune the dial until the carrier clears.</p>
+      <p class="start-instructions"><span>02</span> Decide whether to trust the transmission.</p>
+      <button class="start-button" id="begin-game" type="button">BEGIN TRANSMISSION <span aria-hidden="true">↗</span></button>
+      <p class="start-warning">Don't answer if it says your name.</p>
+    </div>
+  </dialog>
   <dialog class="ending-modal" id="ending-modal" aria-labelledby="ending-title">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close ending">×</button>
     <p class="eyebrow" id="ending-eyebrow">THE LAST TRANSMISSION</p><h2 id="ending-title"></h2><p id="ending-copy"></p>

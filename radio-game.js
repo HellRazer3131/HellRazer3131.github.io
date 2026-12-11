@@ -107,7 +107,7 @@
       $('broadcast-title').textContent = 'The air is holding its breath.';
       $('broadcast-copy').textContent = 'The old radio in the town’s emergency room has been silent for years. Tonight, a voice slips through the static. Find its frequency.';
       choices.innerHTML = '<button class="choice-button" id="start-button" type="button">POWER ON THE RECEIVER <span aria-hidden="true">↗</span></button>';
-      $('start-button').onclick = () => { state.day = 0; addLog('The receiver clicks on. A voice is hiding somewhere on the dial.'); save(); render(); };
+      $('start-button').onclick = beginGame;
       state.found = false;
     } else if (item && state.found) {
       $('broadcast-time').textContent = item.time;
@@ -166,6 +166,14 @@
     $('ending-modal').showModal();
   }
   function escapeHTML(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
+  function beginGame() {
+    const startScreen = $('start-screen');
+    state.day = 0;
+    addLog('The receiver clicks on. A voice is hiding somewhere on the dial.');
+    save();
+    render();
+    if (startScreen.open) startScreen.close();
+  }
 
   $('listen-button').addEventListener('click', () => {
     const item = broadcasts[state.day];
@@ -182,14 +190,18 @@
     }
   });
   frequency.addEventListener('input', updateDial);
+  $('begin-game').addEventListener('click', beginGame);
+  $('start-screen').addEventListener('cancel', (event) => event.preventDefault());
   $('clear-log').addEventListener('click', () => { state.logs = []; render(); save(); });
   $('restart-button').addEventListener('click', () => {
     if (!window.confirm('Start over and erase this receiver log?')) return;
     state = initial(); frequency.value = '98.0'; save(); render();
+    $('start-screen').showModal();
   });
   $('modal-close').addEventListener('click', () => $('ending-modal').close());
   $('ending-restart').addEventListener('click', () => { $('ending-modal').close(); $('restart-button').click(); });
   render();
+  if (state.day < 0) $('start-screen').showModal();
   if (state.day >= 0 && state.day < broadcasts.length && !state.found && !state.tuned.includes(state.day)) {
     frequency.value = String(broadcasts[state.day].frequency + (state.day % 2 ? 1.3 : -1.6));
   }
