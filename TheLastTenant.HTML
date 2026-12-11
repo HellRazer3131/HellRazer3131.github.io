@@ -6,14 +6,18 @@
   <meta name="theme-color" content="#090a0b">
   <meta name="description" content="A quiet apartment horror game about rules, missing memories, and the tenant coming closer.">
   <title>The Last Tenant — A Quiet Horror Game</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tenant-game.css">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <main class="shell">
+  <main class="game-shell">
     <header class="topbar">
-      <a class="wordmark" href="#" aria-label="The Last Tenant home"><span class="mark">⌂</span> NIGHT REGISTER</a>
-      <div class="top-meta"><span id="night-label">NIGHT 01</span><span class="meta-divider"></span><span id="save-status">AUTOSAVED</span></div>
+      <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">⌂</span> HELLRAZER3131 / GAMES</a>
+      <div class="top-meta"><span id="night-label">NIGHT 01</span><span class="divider"></span><span id="save-status" aria-live="polite">AUTOSAVED</span></div>
+      <div class="topbar-actions"><button class="quiet-button" id="restart-button" type="button">START OVER</button></div>
     </header>
 
     <section class="game-layout" aria-label="The Last Tenant game">
@@ -38,22 +42,22 @@
             <div><p class="eyebrow" id="location-type">THE RESIDENTIAL WING</p><h2 id="location-name">Apartment 14-A</h2></div>
             <span class="time-label" id="time-label">11:47 PM</span>
           </div>
-          <p class="scene-description" id="scene-description"></p>
+          <p class="scene-description" id="scene-description" aria-live="polite"></p>
           <div class="scene-divider"></div>
           <p class="focus-label">WHAT WILL YOU DO?</p>
           <div class="actions" id="actions" aria-live="polite"></div>
-          <div class="navigation" id="navigation"></div>
+          <div class="navigation" id="navigation" aria-label="Explore another room"></div>
         </section>
 
-        <section class="story-panel" aria-live="polite">
-          <div class="panel-title"><span class="small-icon">▤</span><span>BUILDING RECORD</span><span class="line"></span><button id="clear-record" type="button">CLEAR</button></div>
+        <section class="record-card" aria-live="polite">
+          <div class="panel-title"><span class="small-icon" aria-hidden="true">▤</span><span>BUILDING RECORD</span><span class="line"></span><button id="clear-record" type="button">CLEAR</button></div>
           <div class="story-log" id="story-log"><p class="log-entry"><time>11:47</time><span>The key is warm in your palm. The apartment door closes behind you.</span></p></div>
         </section>
       </div>
 
       <aside class="sidebar">
         <section class="side-card rule-card">
-          <div class="panel-title"><span class="small-icon">✳</span><span>TONIGHT'S RULE</span><span class="rule-status" id="rule-status">UNREAD</span></div>
+          <div class="panel-title"><span class="small-icon" aria-hidden="true">✳</span><span>TONIGHT'S RULE</span><span class="rule-status" id="rule-status">UNREAD</span></div>
           <h3 id="rule-title">Never look through the peephole.</h3>
           <p id="rule-description">The door may remember your eye.</p>
           <div class="rule-progress"><span id="rule-progress-fill"></span></div>
@@ -61,14 +65,14 @@
         </section>
 
         <section class="side-card resident-card">
-          <div class="panel-title"><span class="small-icon">◉</span><span>THE OTHER TENANT</span></div>
+          <div class="panel-title"><span class="small-icon" aria-hidden="true">◉</span><span>THE OTHER TENANT</span></div>
           <div class="resident-reading"><strong id="resident-distance">8</strong><span>floors away</span></div>
           <div class="resident-track"><span id="resident-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p id="resident-note">Somewhere above you, a door clicks shut.</p>
         </section>
 
         <section class="side-card notebook-card">
-          <div class="panel-title"><span class="small-icon">▧</span><span>YOUR NOTEBOOK</span><span class="line"></span></div>
+          <div class="panel-title"><span class="small-icon" aria-hidden="true">▧</span><span>YOUR NOTEBOOK</span><span class="line"></span></div>
           <div class="evidence-list" id="evidence-list"></div>
           <div class="notebook-entry" id="notebook-entry">“I should write down the rules before I forget them.”</div>
         </section>
@@ -76,7 +80,6 @@
         <section class="side-card help-card">
           <p class="eyebrow">HOW TO PLAY</p>
           <p>Explore the building. Learn tonight's rule and obey it. Gather the things you remember. The elevator has a floor that isn't on the panel.</p>
-          <button type="button" class="text-button" id="restart-button">CARE TO TRY AGAIN? <span>↗</span></button>
         </section>
       </aside>
     </section>
