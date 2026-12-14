@@ -7,8 +7,9 @@
   <title>The Pale Library — An Eclipse Horror Game</title>
   <meta name="description" content="Search an impossible library and discover the answers that rewrite your past.">
   <link rel="stylesheet" href="library-game.css">
+  <link rel="stylesheet" href="chronicle.css">
 </head>
-<body>
+<body data-story="library">
   <main class="library-shell">
     <header class="topbar">
       <a class="wordmark" href="index.html"><span aria-hidden="true">◉</span> HELLRAZER3131 / GAMES</a>
@@ -64,7 +65,7 @@
     <div class="start-content">
       <p class="eyebrow">AN IMPOSSIBLE READING ROOM</p>
       <h1 id="start-title">The Pale <em>Library</em></h1>
-      <p>For the first time, you see the building across the square—behind it, only a wall of black sky. A door opens beneath the eclipse.</p>
+      <p>You follow the coordinate from 106.1: noon, Greyhaven. Behind the sea wall, a library door appears beneath the eclipse. Its index is already open to a page about you.</p>
       <p class="start-instruction"><span>01</span> Search for people, places, and events.</p>
       <p class="start-instruction"><span>02</span> Answers change the past. Awareness changes the answerer.</p>
       <button id="begin-game" type="button">CROSS THE THRESHOLD <span>↗</span></button>
@@ -79,6 +80,7 @@
     <p id="ending-copy"></p>
     <div class="modal-actions"><button id="ending-restart" type="button">RETURN TO THE FIRST PAGE</button></div>
   </dialog>
+  <script src="chronicle.js"></script>
   <script src="library-game.js"></script>
 </body>
 </html>

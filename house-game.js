@@ -3,14 +3,14 @@
 
   const KEY = 'house-that-remembers-save-v1';
   const rooms = {
-    hall: { name: 'The Entrance Hall', type: 'THE HOUSE / 12:04 AM', desc: 'The front door has no handle on this side. Dust lies everywhere except a narrow path leading upstairs. A family photograph hangs crookedly beside the stairs.', options: ['The photograph is heavier than it should be.', 'You know the shape of this room. You have been trying not to.'], next: ['bedroom', 'kitchen'] },
+    hall: { name: 'The Entrance Hall', type: 'THE HOUSE / 12:04 AM', desc: 'The front door has no handle on this side. Dust lies everywhere except a narrow path leading upstairs. A family photograph hangs crookedly beside the stairs. On its back: 14-A, written in the same hand as your name.', options: ['The photograph is heavier than it should be.', 'You know the shape of this room. You have been trying not to.'], next: ['bedroom', 'kitchen'] },
     bedroom: { name: 'Your Childhood Room', type: 'UPSTAIRS / THE EAST WING', desc: 'The wallpaper is pale blue, though you remember green. A night-light glows in the socket. On the desk, a school drawing shows two children holding hands beneath a black sun.', options: ['Your name is written on the back of the drawing.', 'The second bed is made. It has never been slept in.'], next: ['hall', 'attic'] },
-    kitchen: { name: 'The Kitchen', type: 'GROUND FLOOR / THE WARM ROOM', desc: 'A kettle cools on the stove. Two cups sit on the table; one is small enough for a child. The clock ticks backward whenever you turn away.', options: ['Someone has scratched a height chart into the pantry door.', 'The second cup is still warm. You do not touch it.'], next: ['hall', 'cellar'] },
+    kitchen: { name: 'The Kitchen', type: 'GROUND FLOOR / THE WARM ROOM', desc: 'A kettle cools on the stove. Two cups sit on the table; one is small enough for a child. An unplugged radio whispers 106.1 whenever the clock ticks backward.', options: ['Someone has scratched a height chart into the pantry door.', 'The second cup is still warm. You do not touch it.'], next: ['hall', 'cellar'] },
     attic: { name: 'The Attic', type: 'UPSTAIRS / UNDER THE ROOF', desc: 'The rafters bow like ribs. In a trunk you find birthday candles, a little red shoe, and a cassette labeled in your handwriting: “The night it rained.”', options: ['The tape begins with two children laughing.', 'You put the cassette back. The silence feels safer.'], next: ['bedroom', 'nursery'] },
     nursery: { name: 'The Room at the End', type: 'UPSTAIRS / NOT ON THE PLAN', desc: 'A narrow door has appeared where the wall used to be. Behind it, the smallest room in the house. The photograph on the dresser is no longer blurred.', options: ['You see your sibling’s face—and your own, older now.', 'The door closes by itself. You let it.'], next: ['attic', 'cellar'] },
-    cellar: { name: 'The Cellar Stairs', type: 'BELOW THE HOUSE / THE NIGHT OF THE STORM', desc: 'Water marks stripe the stone wall. At the bottom, a red raincoat hangs from a nail. The house gives a long, wooden shudder. It is almost ready to show you.', options: ['The storm returns. You hear a child calling from the dark.', 'You turn away. The house keeps the door open for you.'], next: ['kitchen', 'nursery'] }
+    cellar: { name: 'The Cellar Stairs', type: 'BELOW THE HOUSE / THE NIGHT OF THE STORM', desc: 'Water marks stripe the stone wall. At the bottom, a red raincoat hangs from a nail. A radio beneath it crackles at 11:17. The house gives a long, wooden shudder. It is almost ready to show you.', options: ['The storm returns. You hear a child calling from the dark.', 'You turn away. The house keeps the door open for you.'], next: ['kitchen', 'nursery'] }
   };
-  const initial = () => ({ room: 'hall', investigated: [], suppressed: [], log: [], ended: false, lastChoice: '', started: false });
+  const initial = () => ({ room: 'hall', investigated: [], suppressed: [], log: [], ended: false, ending: '', lastChoice: '', started: false });
   let state = load();
   const $ = id => document.getElementById(id);
   const ui = { chapter: $('chapter-label'), save: $('save-status'), roomType: $('room-type'), roomName: $('room-name'), desc: $('scene-description'), time: $('time-label'), choices: $('memory-choice'), nav: $('navigation'), log: $('story-log'), count: $('memory-count'), fill: $('memory-fill'), status: $('memory-status'), photoStatus: $('photo-status'), photoFrame: $('photo-frame'), photoNote: $('photo-note'), notebook: $('notebook-entry'), kept: $('kept-count'), buried: $('buried-count'), modal: $('ending-modal'), start: $('start-screen') };
@@ -103,21 +103,23 @@
     if (state.ended || ui.modal.open) return;
     $('ending-eyebrow').textContent = 'THE HOUSE REMEMBERS';
     $('ending-title').textContent = 'The night comes back.';
-    $('ending-copy').textContent = 'Rain on the stairs. Your sibling’s hand in yours. You were children, alone in this house during the flood. You let go to reach the door—and came back after the water had taken them. The house is not keeping you in. It is the shape your guilt made around the place you left them.';
+    $('ending-copy').textContent = 'Rain on the stairs. Your sibling’s hand in yours. You were children, alone in this house during the flood. You let go to reach the door—and came back after the water had taken them. As the memory settles, the dead radio speaks in your sibling’s voice: “Greyhaven. 106.1. The library opens when the shadow reaches the water.” The house is not keeping you in. It is the shape your guilt made around the place you left them.';
     const actions = $('ending-actions'); actions.replaceChildren();
     const face = document.createElement('button'); face.textContent = 'GO DOWN TO THEM'; face.addEventListener('click', () => finish(true));
     const leave = document.createElement('button'); leave.textContent = 'LEAVE THE HOUSE'; leave.addEventListener('click', () => finish(false));
     actions.append(face, leave); ui.modal.showModal();
   }
   function finish(reconcile) {
-    state.ended = true; save(); ui.modal.close();
+    state.ended = true; state.ending = reconcile ? 'reconciled' : 'left'; save(); ui.modal.close();
     $('ending-eyebrow').textContent = reconcile ? 'ENDING / WHAT YOU CARRY' : 'ENDING / WHAT YOU LEAVE';
     $('ending-title').textContent = reconcile ? 'You say their name.' : 'The door opens.';
     $('ending-copy').textContent = reconcile
-      ? 'You descend into the water and take the small hand you let go of. The house exhales. At dawn, the rooms are only rooms. You leave with the memory—not forgiven, not forgotten, but finally yours.'
-      : 'You step outside without looking back. By morning, the house is gone from the hill. In your pocket, the old photograph is warm. Behind you, someone calls your name.';
+      ? 'You descend into the water and take the small hand you let go of. The house exhales. At dawn, the rooms are only rooms. You leave with the memory—not forgiven, not forgotten, but finally yours. The radio in the kitchen gives one last burst of static: “Greyhaven. 106.1.”'
+      : 'You step outside without looking back. By morning, the house is gone from the hill. In your pocket, the old photograph is warm. Behind you, someone calls your name through a radio that was never plugged in: “Greyhaven. 106.1.”';
+    window.NightSignalChronicle?.complete('house', reconcile ? 'You faced the flood and took your sibling’s hand; the radio directed you to Greyhaven at 106.1.' : 'You left the house, but your sibling’s voice followed you on the radio to Greyhaven.');
     const actions = $('ending-actions'); actions.replaceChildren();
     const again = document.createElement('button'); again.textContent = 'PLAY AGAIN'; again.addEventListener('click', restart); actions.append(again); ui.modal.showModal(); render();
+    const next = document.createElement('button'); next.textContent = 'FOLLOW THE SIGNAL →'; next.addEventListener('click', () => { location.href = 'TheGodInTheRadio.html'; }); actions.append(next); ui.modal.showModal(); render();
   }
   function beginGame() { state.started = true; save(); ui.start.close(); }
   function restart() { localStorage.removeItem(KEY); state = initial(); if (ui.modal.open) ui.modal.close(); render(); save(); ui.start.showModal(); }
@@ -129,5 +131,6 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && ui.modal.open && !state.ended) ui.modal.close(); });
   if (!state.log.length) state.log.push({ text: 'The key turns. The house opens the door before you touch it.', kind: '' });
   render(); save();
+  if (state.ended && !window.NightSignalChronicle?.snapshot().house) window.NightSignalChronicle?.complete('house', state.ending === 'reconciled' ? 'You faced the flood and took your sibling’s hand; the radio directed you to Greyhaven at 106.1.' : 'You left the house, but your sibling’s voice followed you on the radio to Greyhaven.');
   if (!state.started && state.room === 'hall' && !state.investigated.length && !state.suppressed.length && !state.ended) ui.start.showModal();
 })();

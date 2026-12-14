@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tenant-game.css">
+  <link rel="stylesheet" href="chronicle.css">
 </head>
-<body>
+<body data-story="tenant">
   <div class="grain" aria-hidden="true"></div>
   <main class="game-shell">
     <header class="topbar">
@@ -95,7 +96,7 @@
     <div class="tenant-start-content">
       <p class="eyebrow">NIGHTLY RULES / APARTMENT 14-A</p>
       <h1 id="tenant-start-title">The Last <em>Tenant</em></h1>
-      <p class="tenant-start-copy">The key has been warm in your palm for nineteen years. The building still has one room it has not shown you.</p>
+      <p class="tenant-start-copy">The key has been warm in your palm for nineteen years. The building still has one room it has not shown you—and a family photograph addressed to a house you left behind.</p>
       <div class="tenant-start-rule"></div>
       <p class="tenant-start-instruction"><span>01</span> Explore the building and learn tonight's rule.</p>
       <p class="tenant-start-instruction"><span>02</span> Obey, gather your memories, and find the unlisted floor.</p>
@@ -111,6 +112,7 @@
     <p id="modal-copy"></p>
     <div id="modal-actions" class="modal-actions"></div>
   </dialog>
+  <script src="chronicle.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

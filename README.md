@@ -1,13 +1,13 @@
 # Night Signal — Interactive Horror Stories
 
-A responsive collection of four browser-based horror stories by HellRazer3131.
+A responsive collection of four browser-based horror stories by HellRazer3131. Each game is playable on its own; shared clues and a cross-game chronicle connect them into one longer story.
 
 ## Play
 Open `index.html` directly or publish the repository root with GitHub Pages.
 
-- **The Last Tenant** — Follow nightly rules, search the building for lost memories, and keep the other tenant at a distance.
-- **The House That Remembers** — Choose whether to investigate or suppress memories as the house reconstructs a forgotten night.
-- **The God in the Radio** — Tune to impossible broadcasts and choose whether to trust their warnings.
-- **The Pale Library** — Search an eclipse-born archive while its books learn to read you.
+- **The Last Tenant** — An impossible apartment ledger leads to the childhood house at No. 19.
+- **The House That Remembers** — Recover the flood-night memory and hear the first broadcast from Greyhaven.
+- **The God in the Radio** — Follow a voice through Greyhaven as it prepares the world for the library’s arrival.
+- **The Pale Library** — Discover why the other three stories appear in the archive—and whether they will stay true.
 
-Progress is stored locally in the browser. Ambient sound and interface cues are synthesized with the Web Audio API; no audio assets or remote audio streams are used. Sound is off unless the player opts in. Keyboard navigation, visible focus states, reduced-motion support, responsive layouts, and accessible control labels are included.
+Game progress and the shared chronicle are stored locally in the browser. The chronicle records each game's ending and points to the next chapter without locking any story. Ambient sound and interface cues are synthesized with the Web Audio API; no audio assets or remote audio streams are used. Sound is off unless the player opts in. Keyboard navigation, visible focus states, reduced-motion support, responsive layouts, and accessible control labels are included.

@@ -10,12 +10,12 @@
   ];
 
   const rooms = {
-    apartment: { name: 'Apartment 14-A', type: 'THE RESIDENTIAL WING', desc: 'A one-room apartment with a view of the neighboring wall. The wallpaper lifts in a corner near the bed. The door is locked from the inside, though you do not remember locking it.', exits: ['hall'], art: 'room' },
+    apartment: { name: 'Apartment 14-A', type: 'THE RESIDENTIAL WING', desc: 'A one-room apartment with a view of the neighboring wall. The wallpaper lifts in a corner near the bed. A damp line on the wall is exactly the height of a child. The door is locked from the inside, though you do not remember locking it.', exits: ['hall'], art: 'room' },
     hall: { name: 'Fourteenth-floor hallway', type: 'THE RESIDENTIAL WING', desc: 'A narrow corridor runs beneath weak amber bulbs. Identical doors line the walls. At the far end, the elevator indicator glows on a floor that does not exist.', exits: ['apartment', 'stairs', 'elevator'], art: 'hall' },
     stairs: { name: 'Stairwell', type: 'EMERGENCY EXIT', desc: 'The concrete stairs spiral down into darkness. The handrail is worn smooth, as if thousands of hands have gripped it while climbing up. No one seems to have walked down.', exits: ['hall', 'laundry', 'basement'], art: 'stairs' },
     elevator: { name: 'The elevator', type: 'BUILDING TRANSPORT', desc: 'The brass panel has five buttons. A sixth button has been scratched into the metal by hand. It is warm to the touch.', exits: ['hall'], art: 'elevator' },
     laundry: { name: 'Laundry room', type: 'LOWER LEVEL', desc: 'A single fluorescent tube flickers over the machines. One washer turns slowly, though its unplugged cord lies coiled on the floor.', exits: ['stairs', 'basement'], art: 'laundry' },
-    basement: { name: 'Basement records', type: 'RESTRICTED ACCESS', desc: 'The basement smells of wet paper. Rows of mailboxes have been removed from the wall, leaving pale rectangles. A desk lamp burns without a cord.', exits: ['stairs', 'laundry'], art: 'basement' },
+    basement: { name: 'Basement records', type: 'RESTRICTED ACCESS', desc: 'The basement smells of wet paper. Rows of mailboxes have been removed from the wall, leaving pale rectangles. A desk lamp burns without a cord. Beneath the tenant ledger, a card is stamped NO. 19 / GREYHAVEN.', exits: ['stairs', 'laundry'], art: 'basement' },
     original: { name: 'Apartment 14-A (again)', type: 'A FLOOR THAT WASN’T THERE', desc: 'The door opens on a copy of your apartment, but the furniture is arranged for someone smaller. A family photograph rests face down on the table.', exits: ['elevator'], art: 'original' }
   };
 
@@ -75,9 +75,9 @@
     return true;
   }
   const evidenceCopy = {
-    ledger: 'Your name appears in the tenant ledger. The move-in date is nineteen years ago. Every year after that has been crossed out in your own handwriting.',
-    photograph: 'The photograph shows you as a child beside a younger sibling. Behind you, in the dark window, stands the shape from the hallway.',
-    key: 'A brass key, worn smooth. The tag reads 14-A. On the back, someone has scratched: “You were never the new tenant.”'
+    ledger: 'Your name appears in the tenant ledger. The move-in date is nineteen years ago. Beside it: NO. 19, GREYHAVEN. Every year after that has been crossed out in your own handwriting.',
+    photograph: 'The photograph shows you as a child beside a younger sibling in a red raincoat. The back is marked 11:17 and 106.1. In the dark window, the shape from the hallway stands behind you.',
+    key: 'A brass key, worn smooth. The tag reads 14-A. On the back, someone has scratched: “You were never the new tenant. Find the house at No. 19.”'
   };
   function showModal(eyebrow, title, copy, choices) {
     $('modal-eyebrow').textContent = eyebrow; $('modal-title').textContent = title; $('modal-copy').textContent = copy;
@@ -161,6 +161,7 @@
       move('hall');
     }
     render(); save();
+    if (state.won && !window.NightSignalChronicle?.snapshot().tenant) window.NightSignalChronicle?.complete('tenant', 'The apartment ledger and brass key point to No. 19 in Greyhaven.');
   }
   function actionsForRoom() {
     const room = state.room;
@@ -261,13 +262,15 @@
   function lose() {
     if (state.won) return;
     state.won = true; save();
-    showModal('THE BUILDING RECORD', 'A new tenant arrived.', 'By morning, the hallway is quiet. A different apartment number appears on the door. Somewhere in the building, a phone begins to ring.', [{ label: 'BEGIN AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]);
+    window.NightSignalChronicle?.complete('tenant', 'The building replaced you with a new tenant; the ledger still points to No. 19 in Greyhaven.');
+    showModal('THE BUILDING RECORD', 'A new tenant arrived.', 'By morning, the hallway is quiet. A different apartment number appears on the door. In the basement, a pale library card slides under the ledger: NO. 19 / GREYHAVEN. Somewhere in the building, a phone begins to ring.', [{ label: 'BEGIN AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }, { label: 'FOLLOW THE ADDRESS →', action: () => { location.href = 'TheHouseThatRemembers.html'; } }]);
   }
   function win(callSibling) {
     state.won = true; save();
     const title = callSibling ? 'Someone answers.' : 'The door opens.';
-    const copy = callSibling ? 'You call your sibling’s name into the dark. A small hand finds yours. Behind you, the building shuts every door at once. Neither of you looks back.' : 'You step out into the morning. The building is still standing, but every window is dark. You remember nineteen years, and finally remember how to leave.';
-    showModal(callSibling ? 'A VOICE IN THE DARK' : 'ENDING: THE TENANT LEAVES', title, copy, [{ label: 'PLAY AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }]);
+    const copy = callSibling ? 'You call your sibling’s name into the dark. A small hand finds yours. Behind you, the building shuts every door at once. Your sibling points to the old family photograph: No. 19, Greyhaven. “The house remembers the flood,” they whisper. Neither of you looks back.' : 'You step out into the morning. The building is still standing, but every window is dark. You remember nineteen years, and finally remember how to leave. In your pocket, the key tag has changed: NO. 19, GREYHAVEN. 11:17.';
+    window.NightSignalChronicle?.complete('tenant', callSibling ? 'You found your sibling in the unlisted apartment; they asked you to return to the house at No. 19.' : 'You escaped 14-A carrying a key to No. 19, Greyhaven.');
+    showModal(callSibling ? 'A VOICE IN THE DARK' : 'ENDING: THE TENANT LEAVES', title, copy, [{ label: 'PLAY AGAIN', action: () => { localStorage.removeItem(SAVE_KEY); location.reload(); } }, { label: 'FOLLOW THE ADDRESS →', action: () => { location.href = 'TheHouseThatRemembers.html'; } }]);
   }
   function beginTenant() {
     state.started = true;

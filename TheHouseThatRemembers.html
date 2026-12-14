@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="house-game.css">
+  <link rel="stylesheet" href="chronicle.css">
 </head>
-<body>
+<body data-story="house">
   <main class="game-shell">
     <header class="topbar">
       <a class="wordmark" href="index.html"><span aria-hidden="true">⌂</span> HELLRAZER3131 / GAMES</a>
@@ -75,7 +76,7 @@
     <div class="start-content">
       <p class="eyebrow">INHERITED / NO. 19</p>
       <h1 id="start-title">The House <em>That Remembers</em></h1>
-      <p class="start-copy">You came back to settle an estate. The house remembers what you came here to forget.</p>
+      <p class="start-copy">The key from 14-A fits the front door. You came back to settle an estate; the house remembers the sibling you came here to forget.</p>
       <div class="start-rule"></div>
       <p class="start-instruction"><span>01</span> Explore the rooms. Notice what has changed.</p>
       <p class="start-instruction"><span>02</span> Choose what to remember—and what to bury.</p>
@@ -89,6 +90,7 @@
     <p class="eyebrow" id="ending-eyebrow">THE LAST ROOM</p><h2 id="ending-title"></h2><p id="ending-copy"></p>
     <div class="modal-actions" id="ending-actions"></div>
   </dialog>
+  <script src="chronicle.js"></script>
   <script src="house-game.js"></script>
   <script src="sound.js"></script>
 </body>

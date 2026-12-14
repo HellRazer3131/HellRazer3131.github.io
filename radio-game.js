@@ -15,7 +15,7 @@
     {
       frequency: 103.4, time: '12:31 AM', tag: 'CIVIL DEFENSE / 2 DAYS AHEAD',
       title: 'The north bridge will split at its middle.',
-      copy: 'The voice warns of a truck accident on the bridge. It gives the driver’s route and says to close the north road before sunrise. Then, softly: “You still keep the kitchen light on for your sister.” You never told anyone she was missing.',
+      copy: 'The voice warns of a truck accident on the bridge. It gives the driver’s route and says to close the north road before sunrise. Then, softly: “You still keep the kitchen light on for your sibling. The cellar radio at No. 19 is already waiting.” You never told anyone they were missing.',
       clue: 'The voice knows a private detail about you. It also predicted the bridge.',
       follow: 'You close the road. A truck loses control at dawn and stops short of the barricade. No one asks why you were waiting.',
       refuse: 'You leave the road open. A truck jackknifes; the driver survives, but the bridge is damaged. The voice says nothing about it.',
@@ -25,7 +25,7 @@
     {
       frequency: 88.9, time: '1:06 AM', tag: 'PERSONAL MESSAGE / NO DATE GIVEN',
       title: 'It says the thought before you think it.',
-      copy: 'The voice predicts the exact sentence you are about to say. Then it repeats the last thing you thought about your sister: the yellow raincoat, the lighthouse stairs, the door you did not open. “You can still make this right,” it says.',
+      copy: 'The voice predicts the exact sentence you are about to say. Then it repeats the last thing you thought about your sibling: the red raincoat, the flooded cellar, the door you did not open. “You can still make this right,” it says. Behind the words, a child counts to nineteen.',
       clue: 'The transmission is no longer only predicting events. It knows your thoughts.',
       follow: 'You read the voice’s instructions aloud to the town council. Nobody believes the part about the arrival. They do agree to move the children uphill.',
       refuse: 'You pull the plug. The radio keeps speaking for one breath after the lights go out. By morning, a second receiver is playing in the fire station.',
@@ -35,7 +35,7 @@
     {
       frequency: 97.2, time: '1:42 AM', tag: 'EMERGENCY TEST / TOMORROW NIGHT',
       title: '“At 11:17, open every door facing the water.”',
-      copy: 'No disaster follows the instruction. Instead, the voice lists preparations: leave the town hall doors open, lay a path of lamps down to the shore, and ring the church bell once. “Do not hide from what you asked to hear.”',
+      copy: 'No disaster follows the instruction. Instead, the voice lists preparations: leave the town hall doors open, lay a path of lamps down to the shore, and ring the church bell once. “Do not hide from what you asked to hear.” In the static, you hear pages turning.',
       clue: 'For the first time, the voice gives instructions without naming a disaster.',
       follow: 'You set the lamps out. In their light, the sea looks impossibly deep. Something beneath it answers the church bell.',
       refuse: 'You warn the town to stay indoors. At 11:17, every door facing the water swings open by itself.',
@@ -45,11 +45,11 @@
     {
       frequency: 106.1, time: '2:03 AM', tag: 'ARRIVAL NOTICE / TRANSMITTING NOW',
       title: 'The broadcast is not a warning.',
-      copy: '“You have prepared a place for us,” it says. “The storm cleared the harbor. The bridge emptied the road. You moved the children uphill. You laid out the lights.” The voice is using your own, now. “We are coming ashore.”',
-      clue: 'The disasters were instructions in disguise. The town has been prepared for an arrival.',
-      follow: 'You leave the receiver on and follow the lamps to the water. In the morning, Greyhaven is quiet. Every radio is tuned to 106.1.',
-      refuse: 'You smash the receiver and run for the hills. Below, the town lights turn on one by one, though nobody is home.',
-      followTown: 'The shore is bright. The town waits with every door open.', refuseTown: 'The lights go out behind you. The voice keeps broadcasting.',
+      copy: '“You have prepared a place for us,” it says. “The storm cleared the harbor. The bridge emptied the road. You moved the children uphill. You laid out the lights.” The voice is using your own, now. “We are not coming ashore. We are coming through the story you made ready for us.” A final coordinate repeats: NOON, GREYHAVEN, THE ECLIPSE.',
+      clue: 'The preparations were not for an arrival from the sea. They were making the town match a page that has not been written yet.',
+      follow: 'You follow the lamps. There is no ship on the water—only a pale door standing upright in the tide. Beyond it, shelves climb into a dark sky.',
+      refuse: 'You smash the receiver. Its paper-thin speaker keeps whispering. At dawn, the town map has a new building drawn at the waterline.',
+      followTown: 'A pale doorway stands on the shore. Every radio is tuned to 106.1.', refuseTown: 'The town is quiet, but a new building has appeared on its map.',
       private: true
     }
   ];
@@ -105,7 +105,7 @@
     if (state.day < 0) {
       $('broadcast-tag').textContent = 'STATIC / UNLOCK THE SIGNAL';
       $('broadcast-title').textContent = 'The air is holding its breath.';
-      $('broadcast-copy').textContent = 'The old radio in the town’s emergency room has been silent for years. Tonight, a voice slips through the static. Find its frequency.';
+      $('broadcast-copy').textContent = 'The old radio in the town’s emergency room has been silent for nineteen years. A wet brass key rests beside it, stamped NO. 19. Tonight, a voice slips through the static. Find its frequency.';
       choices.innerHTML = '<button class="choice-button" id="start-button" type="button">POWER ON THE RECEIVER <span aria-hidden="true">↗</span></button>';
       $('start-button').onclick = beginGame;
       state.found = false;
@@ -161,8 +161,15 @@
     $('ending-eyebrow').textContent = prepared ? 'THE TOWN WAS READY' : 'NO ONE WAS READY';
     $('ending-title').textContent = prepared ? 'Something answers from the shore.' : 'The signal outlives the town.';
     $('ending-copy').textContent = prepared
-      ? 'You trusted the warnings often enough to prepare Greyhaven. When the tide draws back, a line of lights waits on the water—and every door in town is open. The voice says thank you in your own thoughts. “You taught them how to welcome us.”'
-      : 'You resisted the instructions, but the disasters still came, and the voice already knew the way into town. At dawn, the radios are silent. Then, somewhere far inland, a receiver clicks on and begins to speak.';
+      ? 'You trusted the warnings often enough to prepare Greyhaven. When the tide draws back, there is no ship—only a pale doorway on the shore, its shelves visible through the frame. The voice says thank you in your own thoughts. “You taught the town how to become a place in the book.”'
+      : 'You resisted the instructions, but the disasters still came, and the voice already knew the way into town. At dawn, the radios are silent. On every map, a new building has appeared at the waterline. Its name is written in your handwriting: THE PALE LIBRARY.';
+    window.NightSignalChronicle?.complete('radio', prepared ? 'Greyhaven opened its doors to a pale library on the shore.' : 'You resisted the signal, but the Pale Library appeared on every map.');
+    const actions = document.querySelector('#ending-modal .modal-actions');
+    const next = document.createElement('a');
+    next.className = 'chronicle-link';
+    next.href = 'ThePaleLibrary.html';
+    next.textContent = 'FOLLOW THE MAP → THE PALE LIBRARY';
+    if (!actions.querySelector('.chronicle-link')) actions.append(next);
     $('ending-modal').showModal();
   }
   function escapeHTML(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
@@ -172,6 +179,7 @@
     addLog('The receiver clicks on. A voice is hiding somewhere on the dial.');
     save();
     render();
+    if (state.finished && !window.NightSignalChronicle?.snapshot().radio) window.NightSignalChronicle?.complete('radio', state.followed >= 3 ? 'Greyhaven opened its doors to a pale library on the shore.' : 'You resisted the signal, but the Pale Library appeared on every map.');
     if (startScreen.open) startScreen.close();
   }
 
