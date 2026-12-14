@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <title>The Pale Library — An Eclipse Horror Game</title>
+  <meta name="description" content="Search an impossible library and discover the answers that rewrite your past.">
+  <link rel="stylesheet" href="library-game.css">
+</head>
+<body>
+  <main class="library-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html"><span aria-hidden="true">◉</span> HELLRAZER3131 / GAMES</a>
+      <div class="top-meta"><span id="eclipse-label">THE FIRST ECLIPSE</span><span class="divider"></span><span id="save-status">AUTOSAVED</span></div>
+      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+    </header>
+
+    <section class="title-row">
+      <div><p class="eyebrow">THE RECORDS WERE ALWAYS OPEN</p><h1>The Pale <em>Library</em></h1></div>
+      <div class="library-stamp"><span>LOCAL TIME</span><strong id="clock-label">NOON</strong></div>
+    </section>
+
+    <section class="library-layout" aria-label="The Pale Library game">
+      <div class="main-column">
+        <section class="archive-card">
+          <div class="archive-topline"><span>CATALOGUE / PEOPLE &amp; UNHAPPENED THINGS</span><span id="reality-status">REALITY: 100%</span></div>
+          <div class="archive-search">
+            <label for="query">SEARCH THE CATALOGUE</label>
+            <div class="search-row"><input id="query" type="text" maxlength="60" value="" autocomplete="off" placeholder="A name, a place, or a future"><button id="search-button" type="button">OPEN RECORD <span>↗</span></button></div>
+          </div>
+          <div class="result-stage" id="result-stage" aria-live="polite">
+            <p class="result-type">CATALOGUE NO. <span id="result-number">000 / EMPTY</span></p>
+            <h2 id="result-title">The library has no entrance.</h2>
+            <p id="result-copy">At noon, every window in the reading room turns black. Search for the answer you should not have wanted.</p>
+            <div class="record-actions" id="record-actions"></div>
+          </div>
+        </section>
+
+        <section class="record-card">
+          <div class="panel-title"><span>READING RECORD</span><span class="line"></span><button id="clear-log" type="button">CLEAR</button></div>
+          <ol class="story-log" id="story-log"><li><time>00:00</time><span>The doors appear with the shadow of the eclipse.</span></li></ol>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="side-card shelves-card">
+          <div class="panel-title"><span>SUSPICIOUS SHELVES</span><span id="awareness-count">0 / 5</span></div>
+          <div class="shelf-map" id="shelf-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p id="awareness-copy">Most of the books remain asleep. One row has turned to face you.</p>
+        </section>
+        <section class="side-card past-card">
+          <div class="panel-title"><span>YOUR WRITTEN PAST</span><span id="change-count">00 / 05</span></div>
+          <ul id="past-list"><li>The rain began after you left the station.</li></ul>
+        </section>
+        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Search the catalogue for a record. Read quickly, but notice when a book has noticed you. Each answer replaces a detail of your past. Do not let the library finish the revision.</p></section>
+      </aside>
+    </section>
+    <footer><span>THE CATALOGUE IS CHANGING YOU</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
+  </main>
+
+  <dialog id="start-screen" class="library-start-screen" aria-labelledby="start-title">
+    <div class="start-eclipse" aria-hidden="true"><span></span></div>
+    <div class="start-content">
+      <p class="eyebrow">AN IMPOSSIBLE READING ROOM</p>
+      <h1 id="start-title">The Pale <em>Library</em></h1>
+      <p>For the first time, you see the building across the square—behind it, only a wall of black sky. A door opens beneath the eclipse.</p>
+      <p class="start-instruction"><span>01</span> Search for people, places, and events.</p>
+      <p class="start-instruction"><span>02</span> Answers change the past. Awareness changes the answerer.</p>
+      <button id="begin-game" type="button">CROSS THE THRESHOLD <span>↗</span></button>
+      <p class="start-warning">THE BOOKS WILL KNOW IF YOU RETURN.</p>
+    </div>
+  </dialog>
+
+  <dialog id="ending-modal" class="ending-modal" aria-labelledby="ending-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close ending">×</button>
+    <p class="eyebrow" id="ending-eyebrow">THE LAST CORRECTION</p>
+    <h2 id="ending-title"></h2>
+    <p id="ending-copy"></p>
+    <div class="modal-actions"><button id="ending-restart" type="button">RETURN TO THE FIRST PAGE</button></div>
+  </dialog>
+  <script src="library-game.js"></script>
+</body>
+</html>
