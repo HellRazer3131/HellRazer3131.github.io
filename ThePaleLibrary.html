@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0a">
   <title>The Pale Library — An Eclipse Horror Game</title>
-  <meta name="description" content="Search an impossible library and discover the answers that rewrite your past.">
+  <meta name="description" content="Browse an impossible library and discover the answers that rewrite your past.">
   <link rel="stylesheet" href="library-game.css">
   <link rel="stylesheet" href="chronicle.css">
 </head>
@@ -26,14 +26,13 @@
       <div class="main-column">
         <section class="archive-card">
           <div class="archive-topline"><span>CATALOGUE / PEOPLE &amp; UNHAPPENED THINGS</span><span id="reality-status">REALITY: 100%</span></div>
-          <div class="archive-search">
-            <label for="query">SEARCH THE CATALOGUE</label>
-            <div class="search-row"><input id="query" type="text" maxlength="60" value="" autocomplete="off" placeholder="A name, a place, or a future"><button id="search-button" type="button">OPEN RECORD <span>↗</span></button></div>
+          <div class="archive-controls">
+            <button id="next-source-button" type="button">NEXT SOURCE <span>↗</span></button>
           </div>
           <div class="result-stage" id="result-stage" aria-live="polite">
             <p class="result-type">CATALOGUE NO. <span id="result-number">000 / EMPTY</span></p>
             <h2 id="result-title">The library has no entrance.</h2>
-            <p id="result-copy">At noon, every window in the reading room turns black. Search for the answer you should not have wanted.</p>
+            <p id="result-copy">At noon, every window in the reading room turns black. Choose the source you should not have wanted.</p>
             <div class="record-actions" id="record-actions"></div>
           </div>
         </section>
@@ -54,7 +53,7 @@
           <div class="panel-title"><span>YOUR WRITTEN PAST</span><span id="change-count">00 / 05</span></div>
           <ul id="past-list"><li>The rain began after you left the station.</li></ul>
         </section>
-        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Search the catalogue for a record. Read quickly, but notice when a book has noticed you. Each answer replaces a detail of your past. Do not let the library finish the revision.</p></section>
+        <section class="side-card help-card"><p class="eyebrow">HOW TO PLAY</p><p>Choose a source from the catalogue. Read quickly, but notice when a book has noticed you. Each answer replaces a detail of your past. Do not let the library finish the revision.</p></section>
       </aside>
     </section>
     <footer><span>THE CATALOGUE IS CHANGING YOU</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
@@ -66,7 +65,7 @@
       <p class="eyebrow">AN IMPOSSIBLE READING ROOM</p>
       <h1 id="start-title">The Pale <em>Library</em></h1>
       <p>You follow the coordinate from 106.1: noon, Greyhaven. Behind the sea wall, a library door appears beneath the eclipse. Its index is already open to a page about you.</p>
-      <p class="start-instruction"><span>01</span> Search for people, places, and events.</p>
+      <p class="start-instruction"><span>01</span> Browse sources about people, places, and events.</p>
       <p class="start-instruction"><span>02</span> Answers change the past. Awareness changes the answerer.</p>
       <button id="begin-game" type="button">CROSS THE THRESHOLD <span>↗</span></button>
       <p class="start-warning">THE BOOKS WILL KNOW IF YOU RETURN.</p>
