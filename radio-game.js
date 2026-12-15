@@ -7,8 +7,8 @@
       title: 'The water will come over the sea wall.',
       copy: 'A calm voice gives the exact hour of a storm surge, then the names of the streets that will flood. It says to move the boats inland and leave the school gym unlocked. The forecast says clear skies.',
       clue: 'A storm surge is coming. The voice knows the streets it will reach.',
-      follow: 'The town boards the windows and opens the school as a shelter. The storm arrives exactly when the voice said it would.',
-      refuse: 'You tell the harbor master it is a hoax. Three days later, the sea climbs the steps of the town hall. No one is killed, but the lower street is lost.',
+      follow: 'The town boards the windows and opens the school as a shelter. The storm arrives exactly when the voice said it would, the water is darker than usual.',
+      refuse: 'You tell the harbor master it is a hoax. Three days later, the sea climbs the steps of the town hall. No one is killed, but the lower street is lost, you start hearing sounds nobody esle does... names.',
       followTown: 'The harbor is boarded up. A few people ask how you knew.', refuseTown: 'The lower street is full of seawater. Nobody wants to talk about the forecast.',
       private: false
     },
