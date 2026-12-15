@@ -5,7 +5,7 @@
   const chapters = [
     { id: 'tenant', title: 'The Last Tenant', href: 'TheLastTenant.HTML', lead: 'The elevator stops at 14-A, a room crossed out of the building ledger nineteen years ago. The only other tenant is the child you failed to remember.', next: 'house' },
     { id: 'house', title: 'The House That Remembers', href: 'TheHouseThatRemembers.html', lead: 'The family photograph from 14-A bears an address: No. 19, Greyhaven. The house preserves the night the river took your sibling—and a radio call that came before it.', next: 'radio' },
-    { id: 'radio', title: 'The God in the Radio', href: 'TheGodInTheRadio.html', lead: 'At No. 19, the dead radio spoke in your sibling’s voice. In Greyhaven, its warnings are preparing the town for something that arrives on paper.', next: 'library' },
+    { id: 'radio', title: 'The Demon in the Radio', href: 'TheGodInTheRadio.html', lead: 'At No. 19, the dead radio spoke in your sibling’s voice. In Greyhaven, its warnings are preparing the town for something that arrives on paper.', next: 'library' },
     { id: 'library', title: 'The Pale Library', href: 'ThePaleLibrary.html', lead: 'The eclipse reveals the source of every impossible record: one library has been writing the tenant, the house, the voice, and your missing sibling into the same history.', next: 'tenant' }
   ];
   const initial = () => ({ completed: {} });
