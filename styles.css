@@ -30,3 +30,50 @@
 .radio-card .art-bottom {
   color: #a40936;
 }
+
+.sibling-card .story-art {
+  background: radial-gradient(ellipse at 52% 44%, #404536, #171a17 48%, #090c0c);
+}
+.sibling-mark {
+  position: absolute;
+  z-index: 1;
+  right: 16%;
+  top: 38px;
+  width: 120px;
+  height: 132px;
+  border: 1px solid #77766a;
+  background: linear-gradient(145deg, #252a21, #101310);
+  box-shadow: 18px 16px 35px #050605;
+  transform: rotate(-3deg);
+}
+.sibling-mark:before,
+.sibling-mark:after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: #77766a;
+}
+.sibling-mark:before { top: 34px; }
+.sibling-mark:after { top: 70px; }
+.sibling-mark i {
+  position: absolute;
+  left: 28px;
+  bottom: 18px;
+  width: 42px;
+  height: 58px;
+  border: 1px solid var(--rust);
+  border-radius: 50% 50% 20% 20%;
+  opacity: .7;
+}
+.sibling-mark b {
+  position: absolute;
+  right: 20px;
+  bottom: 30px;
+  width: 2px;
+  height: 60px;
+  background: var(--rust);
+  transform: rotate(20deg);
+}
+.sibling-card .text-link { color: var(--acid); }

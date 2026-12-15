@@ -108,7 +108,7 @@
   $('begin-game').onclick=begin;$('start-screen').addEventListener('cancel',e=>e.preventDefault());$('search-button').onclick=search;$('query').onkeydown=e=>{if(e.key==='Enter')search()};
   $('restart-button').onclick=()=>{if(confirm('Start over and erase every revised memory?'))restart()};
   $('clear-log').onclick=()=>{state.log=[];renderLog();save()};
-  $('modal-close').onclick=()=>$('ending-modal').close();$('ending-restart').onclick=()=>{location.href='TheLastTenant.HTML'};
+  $('modal-close').onclick=()=>$('ending-modal').close();$('ending-restart').onclick=()=>{location.href='TheUnwrittenSibling.html'};
   render();
   if(!state.started)$('start-screen').showModal();
   if(state.finished){if(!state.libraryEnding)state.libraryEnding=state.awareness>=5?'rewrite':'tear';if(!window.NightSignalChronicle?.snapshot().library)window.NightSignalChronicle?.complete('library',state.libraryEnding==='rewrite'?'You let the archive finish its version of the four linked stories.':'You tore out the final page, delaying the library’s rewrite of reality.');showEnding()}

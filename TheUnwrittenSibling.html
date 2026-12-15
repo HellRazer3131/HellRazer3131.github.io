@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <title>The Unwritten Sibling — Final Chapter</title>
+  <meta name="description" content="Search the unfinished final volume and decide what survives the Pale Library.">
+  <link rel="stylesheet" href="sibling-game.css">
+  <link rel="stylesheet" href="chronicle.css">
+</head>
+<body data-story="sibling">
+  <main class="sibling-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html"><span aria-hidden="true">◉</span> HELLRAZER3131 / GAMES</a>
+      <div class="top-meta"><span id="volume-label">FINAL VOLUME / PAGE 01</span><span class="divider"></span><span id="save-status">AUTOSAVED</span></div>
+      <button class="quiet-button" id="restart-button" type="button">START OVER</button>
+    </header>
+
+    <section class="title-row">
+      <div><p class="eyebrow">THE STORY KEPT ONE NAME BLANK</p><h1>The Unwritten <em>Sibling</em></h1></div>
+      <div class="page-stamp"><span>VOLUME</span><strong>05 / FINAL</strong></div>
+    </section>
+
+    <section class="sibling-layout" aria-label="The Unwritten Sibling game">
+      <div class="main-column">
+        <section class="memory-card" id="memory-card">
+          <div class="memory-art" aria-hidden="true">
+            <div class="page-shadow"></div>
+            <div class="red-thread"></div>
+            <div class="handprint"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="memory-heading">
+            <p class="eyebrow" id="fragment-label">WATERMARK / 01</p>
+            <h2 id="fragment-title">A red shape in the flood.</h2>
+          </div>
+          <p class="memory-copy" id="fragment-copy" aria-live="polite">The first missing page is almost empty. Wet ink follows a line of five fingers toward the door.</p>
+          <div class="memory-actions" id="memory-actions"></div>
+        </section>
+
+        <section class="record-card">
+          <div class="panel-title"><span>THE THINGS YOU CHOOSE TO CARRY</span><span class="line"></span><button id="clear-log" type="button">CLEAR</button></div>
+          <ol class="story-log" id="story-log"></ol>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="side-card">
+          <div class="panel-title"><span>SIBLING'S VOICE</span><span id="voice-status">DISTANT</span></div>
+          <div class="voice-meter"><span id="voice-fill"></span></div>
+          <p id="voice-copy">The voice is close enough to hear, but not close enough to answer.</p>
+        </section>
+        <section class="side-card">
+          <div class="panel-title"><span>TRUE INK</span><span id="ink-count">00 / 05</span></div>
+          <ol class="fragment-list" id="fragment-list">
+            <li>Red raincoat</li>
+            <li>Two hands</li>
+            <li>106.1 MHz</li>
+            <li>The false ending</li>
+            <li>The name</li>
+          </ol>
+        </section>
+        <section class="side-card help-card">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <p>Recover five fragments by choosing what to keep, ask the library to answer, or leave the truth alone. At the final page, choose the ending you can live with.</p>
+        </section>
+      </aside>
+    </section>
+    <footer><span>THE FINAL ACCOUNT HAS NOT BEEN CLOSED</span><a href="index.html">BACK TO THE COLLECTION ↗</a></footer>
+  </main>
+
+  <dialog id="start-screen" class="sibling-start-screen" aria-labelledby="start-title">
+    <div class="start-page" aria-hidden="true">
+      <span class="start-line line-a"></span>
+      <span class="start-line line-b"></span>
+      <span class="start-line line-c"></span>
+      <span class="start-mark">WHO TURNED BACK?</span>
+    </div>
+    <div class="start-content">
+      <p class="eyebrow">AN UNFINISHED VOLUME</p>
+      <h1 id="start-title">The Unwritten <em>Sibling</em></h1>
+      <p>A fifth book waits beneath the Pale Library. Its title is your sibling’s name, written so softly that only you can read it.</p>
+      <p class="start-instruction"><span>01</span> Enter five memories left outside the first four endings.</p>
+      <p class="start-instruction"><span>02</span> Decide whether to reach for the voice or the truth.</p>
+      <button id="begin-game" type="button">OPEN THE FINAL PAGE <span>↗</span></button>
+      <p class="start-warning">THE OTHER SIDE IS LISTENING.</p>
+    </div>
+  </dialog>
+
+  <dialog id="ending-modal" class="ending-modal" aria-labelledby="ending-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close ending">×</button>
+    <p class="eyebrow" id="ending-eyebrow">THE FINAL CHOICE</p>
+    <h2 id="ending-title"></h2>
+    <p id="ending-copy"></p>
+    <div class="modal-actions" id="ending-actions">
+      <button id="ending-restart" type="button">RETURN TO THE FIRST RECORD</button>
+      <a class="collection-link" href="index.html">CLOSE THE CHRONICLE</a>
+    </div>
+  </dialog>
+  <script src="chronicle.js"></script>
+  <script src="sibling-game.js"></script>
+</body>
+</html>
