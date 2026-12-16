@@ -77,3 +77,27 @@
   transform: rotate(20deg);
 }
 .sibling-card .text-link { color: var(--acid); }
+.library-card {
+  border-color: #303630;
+  background: rgba(16,19,17,.94);
+}
+.library-card:hover { border-color: #9f9da2; }
+.library-card .story-art {
+  background: radial-gradient(ellipse at 55% 45%,#353843,#26292f 52%,#101311);
+}
+.library-card .story-art:after {
+  background: linear-gradient(0deg,#101311,transparent 55%),repeating-linear-gradient(90deg,transparent 0 42px,#efe6e50b 43px,transparent 44px 85px);
+}
+.library-card .art-title { color: #efe6e5; }
+.library-card .art-index,
+.library-card .art-bottom,
+.library-card .story-meta { color: #a09da3; }
+.library-card .story-info p { color: #bdc3b9; }
+.library-card .text-link { color: #9f9da2; }
+.library-card .library-shelf {
+  border-color: #a09da3;
+  background: repeating-linear-gradient(90deg,#26292f 0 10px,#efe6e5 11px 19px,#5d626c 20px 27px);
+}
+.library-card .library-shelf i,
+.library-card .library-shelf b,
+.library-card .library-shelf em { background: #a09da3; }
