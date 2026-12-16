@@ -153,7 +153,7 @@
         ]);
       } else {
         log('The hidden button does not move. You need to remember why this floor matters.');
-        tickDread('A slow footstep sounds from inside the elevator.');
+        tickDread('A slow footstep comes from inside the elevator.');
       }
     } else if (id === 'elevator') {
       log('You press the lobby button. The doors open on the same hallway.');
@@ -170,11 +170,11 @@
       button('Answer the phone', 'The line is ringing', '⌁', () => act('phone'));
       button(state.actionFlags.lights ? 'Turn the lights off' : 'Turn the lights on', 'The switch is beside the door', '✳', () => act('light'));
       button(state.actionFlags.food ? 'Plate is in the hall' : 'Leave food outside', 'A chipped plate waits by the sink', '◌', () => act('food'), state.actionFlags.food);
-      button('Listen at the wall', 'Something moves inside the plaster', '⋮', () => act('listen'));
+      button('Inspect the wall', 'Something moves inside the plaster', '⋮', () => act('listen'));
       button('Go to sleep', 'The room changes when you wake', '⌁', () => act('bed'));
       button('Open the apartment door', 'Step into the fourteenth-floor hall', '↗', () => act('door'));
     } else if (room === 'hall') {
-      button('Listen at the wall', 'The sound comes from apartment 14-A', '⋮', () => act('listen'));
+      button('Inspect the wall', 'Movement comes from apartment 14-A', '⋮', () => act('listen'));
       button('Check the elevator', 'The indicator is showing an impossible floor', '↕', () => act('elevator'));
       button('Look through 14-A', 'The key turns from this side too', '⌂', () => move('apartment'));
     } else if (room === 'stairs') {
@@ -203,7 +203,7 @@
     if (state.room === 'elevator' && id === 'original') { state.room = id; log('The elevator opens onto the apartment you have been trying to forget.', 'memory'); }
     else if (state.room === 'hall' && id === 'elevator' && state.evidence.key && state.evidence.ledger && state.evidence.photograph) { state.room = 'elevator'; log('The elevator panel recognizes the key in your pocket.'); }
     else state.room = id;
-    if ((id === 'basement' || id === 'laundry') && !state.actionFlags.lowerLevel) { state.actionFlags.lowerLevel = true; log('A bell rings somewhere far above you. The resident has heard you.', 'ominous'); }
+    if ((id === 'basement' || id === 'laundry') && !state.actionFlags.lowerLevel) { state.actionFlags.lowerLevel = true; log('A bell rings somewhere far above you. The resident is moving toward you.', 'ominous'); }
     render(); save();
   }
   function sleep() {

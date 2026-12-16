@@ -30,7 +30,7 @@
       choices: [
         ['ANSWER WITH YOUR TRUE NAME', 'The static separates into breathing.', 'reach', 2, 1],
         ['ANSWER WITH A LIE', 'The lie becomes another page.', 'turn', 1, 0],
-        ['LISTEN WITHOUT ANSWERING', 'For once, the voice lowers itself.', 'truth', 1, 2]
+        ['WAIT WITHOUT ANSWERING', 'For once, the voice lowers itself.', 'truth', 1, 2]
       ]
     },
     {
@@ -117,7 +117,7 @@
     $('voice-copy').textContent = state.bond >= 10
       ? 'The voice is saying only one word, and it is yours.'
       : state.bond >= 5
-        ? 'The voice knows you are listening. It is trying to come back.'
+        ? 'The voice knows you are waiting. It is trying to come back.'
         : 'The voice is close enough to hear, but not close enough to answer.';
     document.querySelectorAll('#fragment-list li').forEach((item, index) => item.classList.toggle('found', index < state.found.length));
 

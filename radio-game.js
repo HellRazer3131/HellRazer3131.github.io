@@ -8,7 +8,7 @@
       copy: 'A calm voice gives the exact hour of a storm surge, then the names of the streets that will flood. It says to move the boats inland and leave the school gym unlocked. The forecast says clear skies.',
       clue: 'A storm surge is coming. The voice knows the streets it will reach.',
       follow: 'The town boards the windows and opens the school as a shelter. The storm arrives exactly when the voice said it would, the water is darker than usual.',
-      refuse: 'You tell the harbor master it is a hoax. Three days later, the sea climbs the steps of the town hall. No one is killed, but the lower street is lost, you start hearing sounds nobody esle does... names.',
+      refuse: 'You tell the harbor master it is a hoax. Three days later, the sea climbs the steps of the town hall. No one is killed, but the lower street is lost, and strange shadows appear where nobody else sees them.',
       followTown: 'The harbor is boarded up. A few people ask how you knew.', refuseTown: 'The lower street is full of seawater. Nobody wants to talk about the forecast.',
       private: false
     },
@@ -55,7 +55,7 @@
   ];
 
   const storageKey = 'god-in-the-radio-save-v1';
-  const initial = () => ({ day: -1, found: false, finished: false, followed: 0, tuned: [], clues: [], logs: ['Rain on the roof. Nothing on the dial.'], town: 'A few hundred people between the pines and the sea. No one else has heard the broadcast. Not yet.' });
+  const initial = () => ({ day: -1, found: false, finished: false, followed: 0, tuned: [], clues: [], logs: ['Rain on the roof. Nothing on the dial.'], town: 'A few hundred people between the pines and the sea. No one else has reached the broadcast. Not yet.' });
   let state = loadState();
   const $ = (id) => document.getElementById(id);
   const frequency = $('frequency');
@@ -127,7 +127,7 @@
       $('broadcast-tag').textContent = 'STATIC / FIND THE CARRIER';
       $('broadcast-title').textContent = 'A voice almost forms.';
       $('broadcast-copy').textContent = 'Turn the dial slowly. A thin tone rises and falls beneath the hiss. The signal is somewhere nearby.';
-      choices.innerHTML = '<p class="side-copy">Tune within the signal window, then press LISTEN.</p>';
+      choices.innerHTML = '<p class="side-copy">Tune within the signal window, then press CHECK SIGNAL.</p>';
       radioCard.classList.remove('is-tuned');
     } else {
       $('broadcast-tag').textContent = 'TRANSMISSION COMPLETE';
@@ -194,7 +194,7 @@
     } else {
       $('signal-status').textContent = distance < 1.4 ? 'WEAK CARRIER' : 'NO CARRIER';
       $('tuning-help').textContent = distance < 1.4 ? 'There it is—almost. Adjust the dial a little more.' : 'Only static. The signal is farther along the dial.';
-      addLog('You listen. Only static answers.'); save(); render();
+      addLog('You check the dial. Only static answers.'); save(); render();
     }
   });
   frequency.addEventListener('input', updateDial);
