@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-:root { color-scheme: dark; --bg: #0c0e0c; --panel: #151814; --line: #33372e; --text: #e4e0d4; --muted: #9c9b8e; --paper: #d2c8b1; --red: #a45e53; --gold: #b6a27d; }
+:root { color-scheme: dark; --bg: #111111; --panel: #171717; --line: #3456A4; --text: #F2F2F2; --muted: #9da9c0; --paper: #F5F5F5; --red: #F2A7B8; --gold: #00BFFF; }
 body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 42% 0%, #27251e 0, transparent 38rem), var(--bg); color: var(--text); font-family: Manrope, sans-serif; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -57,3 +57,35 @@ footer { display: flex; justify-content: space-between; padding: 23px 0; margin-
 @media (max-width: 560px) { .game-shell { width: calc(100% - 26px); }.topbar { height: 62px; font-size: 9px; }.top-meta { gap: 7px; }.title-row { padding: 34px 0 22px; }.house-stamp { min-width: 75px; padding: 8px; }.house-stamp span { font-size: 7px; }.house-stamp strong { font-size: 14px; }.scene-card { padding: 12px; }.scene-art { height: 155px; }.memory-choice, .sidebar { grid-template-columns: 1fr; }.help-card { grid-column: auto; }.memory-choice button { min-height: 70px; }.scene-description { min-height: auto; }.topbar .wordmark { font-size: 8px; } footer { font-size: 7px; } }
 @media (max-width: 620px) { .house-start-screen { padding: 24px; }.house-start-screen[open] { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }.start-house { width: 128px; height: 148px; aspect-ratio: auto; justify-self: center; }.start-content { justify-self: center; }.house-start-screen h1 { font-size: clamp(2.7rem, 12vw, 4rem); }.start-copy { margin: 14px 0; font-size: 13px; }.start-rule { margin: 15px 0 12px; }.start-warning { margin-top: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+body { background: radial-gradient(ellipse at 42% 0%, #3456A433 0, transparent 38rem), var(--bg); }
+h1 em, .house-start-screen h1 em { color: #F5F5F5; }
+.scene-card, .record-card, .side-card { background: linear-gradient(145deg, #3456A411, transparent 30%), var(--panel); }
+.scene-card.dread { box-shadow: inset 0 0 75px #F2A7B822; }
+.scene-art { background: radial-gradient(ellipse at 48% 75%, #00BFFF2B, transparent 33%), linear-gradient(160deg, #3456A4, #171717 65%, #111111); }
+.scene-art::before { background: repeating-linear-gradient(90deg, transparent 0 55px, #F5F5F544 56px, transparent 57px 110px); }
+.art-window { border-color: #F5F5F544; background: linear-gradient(180deg, #111111 60%, #3456A4); }
+.art-window::after { border-color: #F5F5F533; }
+.art-window i { border-color: #F5F5F533; }
+.art-picture { border-color: #3456A4; background: #F5F5F5; color: #3456A4; }
+.art-picture.revealed { background: linear-gradient(135deg, #F5F5F5, #3456A4); border-color: #00BFFF; }
+.art-door { border-color: #3456A4; background: linear-gradient(90deg, #111111, #3456A4, #171717); }
+.art-light { border-color: #00BFFF44; }
+.memory-choice button { border-color: #3456A4; background: #111111; }
+.memory-choice button:hover:not(:disabled), .memory-choice button:focus-visible { background: #3456A433; }
+.photo-frame { background: #F5F5F5; color: #3456A4; }
+.photo-frame.changed { filter: contrast(1.08); }
+.photo-scene { background: radial-gradient(ellipse at 48% 35%, #F5F5F5, #3456A4 57%, #111111); }
+.photo-scene::before, .photo-scene::after, .photo-scene i, .photo-scene b { background: #111111; }
+.photo-scene span { background: linear-gradient(130deg, transparent 30%, #F5F5F566 55%, transparent 68%); }
+.start-house { border-color: #3456A4; background: linear-gradient(180deg, #3456A4 0 39%, #00BFFF 39% 40%, #171717 40%), radial-gradient(ellipse at 50% 100%, #3456A4 0, transparent 60%); }
+.start-house::before { border-color: #3456A4; background: linear-gradient(90deg, transparent 49.7%, #3456A4 50%, transparent 50.3%), linear-gradient(0deg, transparent 55%, #3456A4 55.3%, transparent 55.7%), linear-gradient(160deg, #3456A4, #171717 72%); }
+.start-window { border-color: #3456A4; background: linear-gradient(90deg, transparent 48%, #3456A4 49%, #3456A4 51%, transparent 52%), linear-gradient(0deg, transparent 48%, #3456A4 49%, #3456A4 51%, transparent 52%), radial-gradient(circle, #00BFFF 0, #3456A4 28%, #111111 72%); }
+.start-door { border-color: #3456A4; background: linear-gradient(90deg, #171717, #3456A4, #111111); }
+.start-light { background: linear-gradient(90deg, transparent, #00BFFF33, transparent); }
+.start-button { border-color: #00BFFF; background: #00BFFF; color: #111111; }
+.start-button:hover { background: #F5F5F5; }
+.ending-modal { border-color: #3456A4; background: #171717; }
+.modal-actions button { background: #3456A433; }
+.modal-actions button:hover { background: #3456A466; }
+::selection { background: #00BFFF; color: #111111; }
