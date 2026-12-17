@@ -3,7 +3,7 @@
 
   const broadcasts = [
     {
-      frequency: 91.7, time: '12:14 AM', tag: 'WEATHER BULLETIN / 3 DAYS AHEAD',
+      frequency: (round(Math.random()*205+875))/10, time: '12:14 AM', tag: 'WEATHER BULLETIN / 3 DAYS AHEAD',
       title: 'The water will come over the sea wall.',
       copy: 'A calm voice gives the exact hour of a storm surge, then the names of the streets that will flood. It says to move the boats inland and leave the school gym unlocked. The forecast says clear skies.',
       clue: 'A storm surge is coming. The voice knows the streets it will reach.',
@@ -13,7 +13,7 @@
       private: false
     },
     {
-      frequency: 103.4, time: '12:31 AM', tag: 'CIVIL DEFENSE / 2 DAYS AHEAD',
+      frequency: (round(Math.random()*205+875))/10, time: '12:31 AM', tag: 'CIVIL DEFENSE / 2 DAYS AHEAD',
       title: 'The north bridge will split at its middle.',
       copy: 'The voice warns of a truck accident on the bridge. It gives the driver’s route and says to close the north road before sunrise. Then, softly: “You still keep the kitchen light on for your sibling. The cellar radio at No. 19 is already waiting.” You never told anyone they were missing.',
       clue: 'The voice knows a private detail about you. It also predicted the bridge.',
@@ -23,7 +23,7 @@
       private: true
     },
     {
-      frequency: 88.9, time: '1:06 AM', tag: 'PERSONAL MESSAGE / NO DATE GIVEN',
+      frequency: (round(Math.random()*205+875))/10, time: '1:06 AM', tag: 'PERSONAL MESSAGE / NO DATE GIVEN',
       title: 'It says the thought before you think it.',
       copy: 'The voice predicts the exact sentence you are about to say. Then it repeats the last thing you thought about your sibling: the red raincoat, the flooded cellar, the door you did not open. “You can still make this right,” it says. Behind the words, a child counts to nineteen.',
       clue: 'The transmission is no longer only predicting events. It knows your thoughts.',
@@ -33,7 +33,7 @@
       private: true
     },
     {
-      frequency: 97.2, time: '1:42 AM', tag: 'EMERGENCY TEST / TOMORROW NIGHT',
+      frequency: (round(Math.random()*205+875))/10, time: '1:42 AM', tag: 'EMERGENCY TEST / TOMORROW NIGHT',
       title: '“At 11:17, open every door facing the water.”',
       copy: 'No disaster follows the instruction. Instead, the voice lists preparations: leave the town hall doors open, lay a path of lamps down to the shore, and ring the church bell once. “Do not hide from what you asked to hear.” In the static, you hear pages turning.',
       clue: 'For the first time, the voice gives instructions without naming a disaster.',
@@ -43,7 +43,7 @@
       private: false
     },
     {
-      frequency: 106.1, time: '2:03 AM', tag: 'ARRIVAL NOTICE / TRANSMITTING NOW',
+      frequency: (round(Math.random()*205+875))/10, time: '2:03 AM', tag: 'ARRIVAL NOTICE / TRANSMITTING NOW',
       title: 'The broadcast is not a warning.',
       copy: '“You have prepared a place for us,” it says. “The storm cleared the harbor. The bridge emptied the road. You moved the children uphill. You laid out the lights.” The voice is using your own, now. “We are not coming ashore. We are coming through the story you made ready for us.” A final coordinate repeats: NOON, GREYHAVEN, THE ECLIPSE.',
       clue: 'The preparations were not for an arrival from the sea. They were making the town match a page that has not been written yet.',
